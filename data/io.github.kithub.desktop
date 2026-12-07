@@ -1,0 +1,26 @@
+[Desktop Entry]
+# Exec/TryExec 用安装期展开的绝对路径：桌面会话的 PATH 不一定含 ~/.local/bin
+# （Plasma 6 走 systemd 启动，不读 ~/.profile），靠 PATH 解析会整条被隐藏
+Type=Application
+Name=Kithub
+Name[zh_CN]=Kithub
+GenericName=GitHub Client
+GenericName[zh_CN]=GitHub 客户端
+Comment=Browse GitHub repositories, issues and pull requests; manage local Git commits, history and conflicts
+Comment[zh_CN]=浏览 GitHub 仓库、Issues 与拉取请求；管理本地 Git 提交、历史与冲突
+Exec=@KDE_INSTALL_FULL_BINDIR@/kithub %U
+TryExec=@KDE_INSTALL_FULL_BINDIR@/kithub
+Icon=io.github.kithub
+Terminal=false
+Categories=Development;RevisionControl;
+Keywords=github;git;issue;pull request;clone;commit;branch;diff;merge;conflict;
+Keywords[zh_CN]=代码托管;仓库;克隆;提交;分支;冲突;合并;拉取;差异;
+StartupNotify=true
+StartupWMClass=kithub
+Actions=LastRepo;
+
+[Desktop Action LastRepo]
+Name=Open last local repository
+Name[zh_CN]=打开最近的本地仓库
+Exec=@KDE_INSTALL_FULL_BINDIR@/kithub --last-repo
+Icon=io.github.kithub

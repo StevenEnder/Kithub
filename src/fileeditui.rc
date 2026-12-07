@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="fileedit" version="1" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="reload_file"/>
+    <Action name="upload_file"/>
+    <Action name="split_view"/>
+      <Action name="upload_file"/>
+    <Action name="split_view"/>
+      <Action name="split_view"/>
+      <Separator/>
+      <Action name="submit_file"/>
+      <Separator/>
+      <Action name="file_close"/>
+    </Menu>
+    <Menu name="edit">
+      <text>&amp;编辑</text>
+      <Action name="edit_undo"/>
+      <Action name="edit_redo"/>
+      <Separator/>
+      <Action name="edit_cut"/>
+      <Action name="edit_copy"/>
+      <Action name="edit_paste"/>
+      <Separator/>
+      <Merge/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+      <Merge/> <!-- 编辑器的显示相关动作 -->
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload_file"/>
+    <Action name="upload_file"/>
+    <Action name="split_view"/>
+    <Action name="submit_file"/>
+    <Separator/>
+    <Action name="edit_undo"/>
+    <Action name="edit_redo"/>
+    <Separator/>
+    <Action name="edit_cut"/>
+    <Action name="edit_copy"/>
+    <Action name="edit_paste"/>
+    <Separator/>
+    <Merge/> <!-- 编辑器的其它动作 -->
+  </ToolBar>
+</gui>

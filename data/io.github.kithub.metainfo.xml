@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    AppStream 元数据：软件中心（Discover / GNOME Software）读这里。
+    <id> 必须等于 desktop 文件名去掉 .desktop，也必须等于 KAboutData 的 desktopFileName。
+-->
+<component type="desktop-application">
+  <id>io.github.kithub</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Kithub</name>
+  <summary>原生 KDE GitHub 客户端，同时管理本地 Git 仓库</summary>
+
+  <description>
+    <p>Kithub 是一个用 Qt 6 + KDE Frameworks 6 写的 GitHub 桌面客户端，既浏览 GitHub，也管理本地 Git 仓库。</p>
+    <p>远端只读：登录后列出仓库（含私有）、概览与 README、Issues 与拉取请求详情（Markdown 描述、逐文件 diff、评论流）、通知直达对应窗口。所有 GitHub API 请求都是 GET，不会改动远端任何状态。</p>
+    <p>本地可写：打开任意本地仓库，勾选文件即暂存、看真实 diff、切分支、拉取与推送、填信息提交；冲突时可逐块选我方/对方/两边都要，另有提交历史。所有本地 git 操作都通过系统 git 完成。</p>
+  </description>
+
+  <launchable type="desktop-id">io.github.kithub.desktop</launchable>
+
+  <url type="homepage">https://invent.kde.org/kithub</url>
+  <url type="bugtracker">https://invent.kde.org/kithub/-/issues</url>
+  <url type="help">https://docs.kde.org</url>
+
+  <developer id="io.github">
+    <name>Steven</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.0.0" date="2026-12-07">
+      <description>
+        <p>GitHub 浏览（仓库 / Issues / PR diff / 通知直达）与本地 Git 管理（克隆 / 分支 / 暂存 / 提交 / 拉取 / 推送 / 逐块冲突解决 / 提交历史）。</p>
+      </description>
+    </release>
+  </releases>
+</component>
