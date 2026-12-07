@@ -277,14 +277,3 @@ GitHubClient 的 `patch()` / `put()` / `post()` 和 `get()` 共用同一条串�
 实测在同一台机器上（校园网 PPPoE）：三个并发请求只有第一个能回来，其余挂死；
 强制 HTTP/1.1 后也只是多活半个。改成单请求队列后稳定。
 代价是首屏慢一点，但客户端本来就没有并发需求——排队顺便把「触发二级限流」也避免了。
-
-## 下一步（v1.1 候选）
-
-已完成并去掉的旧条目：Issue 详情窗口、通知直达、本地 git、冲突解决、提交历史。
-
-- 行内评论与评审线程（需要写接口 + 二次确认）
-- 代码浏览（文件树 + 语法高亮，`KSyntaxHighlighting` 在这里才真正有用）
-- 写操作：评论发表与回复已打通；关闭 issue、提交 review（approve/request changes）待做
-- 通知中心接入 KDE 的 `KNotification`
-- 文件上传支持二进制（目前只处理 UTF-8 文本，非 base64 会拒绝）
-- 编辑器多文件标签页（需改用 KTextEditor::MdiContainer，QTabWidget 方案已验证会卡死）
