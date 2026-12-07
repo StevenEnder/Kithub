@@ -18,22 +18,6 @@ v0.6 起新增的写操作（改仓库设置、在线编辑/新建文件）会�
   其它类型（Release / Discussion / Commit）才退回浏览器
 - 未登录也能用 **打开仓库…** 看任意公开仓库（配额 60 次/小时）
 
-### 全功能补全（v1.0）
-
-- **rebase 冲突**：与 merge 共用解析层，已用真实 rebase 冲突仓库验证（`git rebase --continue` 通过）
-- **提交历史分叉图**：本地历史窗口新增「图」列，自绘 lane 竖线 + 提交圆点 + merge 曲线（`git log %p`）
-- **代码浏览器**（`Ctrl+B`）：GitHub 目录树 + KTextEditor 语法高亮看文件（`--browse owner/repo`）
-- **关闭 Issue / PR**：确认框后 PATCH state，可重开
-- **提交 Review**：APPROVE / REQUEST_CHANGES / COMMENT 三选一，二次确认
-- **KNotification**：新通知数增加时推送系统通知；写操作成功/失败也推送，可开关
-- **二进制文件上传**：编辑器「上传本地文件」直接读字节 base64，不要求 UTF-8
-- **分屏对比**：同一文档两个 KTextEditor View 左右并排
-- **OAuth Device Flow**（`KITHUB_CLIENT_ID`）：设备码授权，免手贴 token
-- **真机写操作自检脚本**：见工作区 `kithub-真机写操作自检.sh`（需你在测试仓库上执行）
-
-> 未做：**多文件标签页**。KTextEditor::View 是 KXMLGUIClient，嵌套进 QTabWidget 后
-> `setupGUI()` 会死循环（实测卡死）。要用多文档得改用 KTextEditor 的 MdiContainer，
-> 成本更高，本轮选择稳定的单文档 + 分屏。
 
 ### 提交历史与评论（v0.8）
 
