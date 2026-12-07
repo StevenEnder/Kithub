@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="history" version="2" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_repo_dir"/>
+      <Separator/>
+      <Action name="close_window"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="reload"/>
+      <Separator/>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Menu name="commit">
+      <text>&amp;提交</text>
+      <Action name="copy_hash"/>
+      <Action name="copy_subject"/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload"/>
+    <Separator/>
+    <Action name="copy_hash"/>
+    <Action name="copy_subject"/>
+    <Separator/>
+    <Action name="open_repo_dir"/>
+    <Action name="close_window"/>
+  </ToolBar>
+</gui>

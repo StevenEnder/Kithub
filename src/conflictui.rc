@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="conflict" version="2" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="save_resolved"/>
+      <Separator/>
+      <Action name="close_window"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="reload"/>
+      <Separator/>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Menu name="resolve">
+      <text>&amp;解决</text>
+      <Action name="ours_all"/>
+      <Action name="theirs_all"/>
+      <Separator/>
+      <Action name="save_resolved"/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload"/>
+    <Separator/>
+    <Action name="ours_all"/>
+    <Action name="theirs_all"/>
+    <Action name="save_resolved"/>
+    <Separator/>
+    <Action name="close_window"/>
+  </ToolBar>
+</gui>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="codebrowser" version="1" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_in_browser"/>
+      <Separator/>
+      <Action name="file_close"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="reload"/>
+      <Action name="copy_path"/>
+      <Merge/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload"/>
+    <Action name="copy_path"/>
+    <Action name="open_in_browser"/>
+  </ToolBar>
+</gui>
