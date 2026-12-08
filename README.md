@@ -77,6 +77,14 @@ sudo apt install build-essential cmake ninja-build qt6-base-dev extra-cmake-modu
   libkf6xmlgui-dev libkf6widgetsaddons-dev libkf6notifications-dev \
   libkf6texteditor-dev libkf6syntaxhighlighting-dev libkf6parts-dev
 ```
+### Arch
+```bash
+sudo pacman -Syu --needed \
+  base-devel cmake ninja qt6-base extra-cmake-modules \
+  kf6-kcoreaddons kf6-kconfig kf6-kconfigwidgets kf6-ki18n \
+  kf6-kxmlgui kf6-kwidgetsaddons kf6-knotifications \
+  kf6-ktexteditor kf6-ksyntaxhighlighting kf6-kparts
+```
 
 ### 版本要求
 
