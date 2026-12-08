@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    应用图标：文件名必须等于 desktop 文件里 Icon= 的值（也就是 app id）。
+    装到 share/icons/hicolor/scalable/apps/ 下，任意尺寸都能用。
+    符号版（用于工具栏/菜单）另存为 <app-id>-symbolic.svg，只用单色 + currentColor。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3daee9"/>
+      <stop offset="1" stop-color="#1d5f9e"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="42" height="42" rx="10" fill="url(#bg)"/>
+  <path d="M17 33V15h5v7.6L31.4 15H38l-9.3 8.2L38.4 33H31.6L22 24.9V33z"
+        fill="#ffffff" opacity="0.95"/>
+</svg>

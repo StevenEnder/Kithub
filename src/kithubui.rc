@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="kithub" version="2" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_repo"/>
+      <Action name="open_last"/>
+      <Action name="edit_repo"/>
+      <Action name="edit_file"/>
+      <Action name="local_repo"/>
+      <Separator/>
+      <Action name="set_token"/>
+      <Separator/>
+      <Action name="file_quit"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="refresh"/>
+      <Separator/>
+      <Action name="goto_overview"/>
+      <Action name="goto_issues"/>
+      <Action name="goto_pulls"/>
+      <Action name="goto_notifications"/>
+      <Separator/>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Menu name="repository">
+      <text>&amp;仓库</text>
+      <Action name="open_in_browser"/>
+      <Action name="github_commits"/>
+      <Action name="browse_code"/>
+      <Action name="releases"/>
+      <Action name="copy_repo_url"/>
+      <Action name="copy_repo_name"/>
+    </Menu>
+    <Merge/>
+    <Menu name="settings">
+      <text>&amp;设置</text>
+      <Action name="oauth_login"/>
+      <Action name="system_notifications"/>
+      <Action name="key_bindings"/>
+    </Menu>
+    <Menu name="help">
+      <text>&amp;帮助</text>
+      <Action name="help_about_app"/>
+      <Action name="help_about_kde"/>
+    </Menu>
+  </MenuBar>
+
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="refresh"/>
+    <Separator/>
+    <Action name="open_repo"/>
+    <Action name="open_last"/>
+    <Separator/>
+    <Action name="edit_repo"/>
+    <Action name="edit_file"/>
+    <Separator/>
+    <Action name="local_repo"/>
+    <Action name="open_in_browser"/>
+    <Action name="github_commits"/>
+    <Separator/>
+    <Action name="set_token"/>
+  </ToolBar>
+</gui>

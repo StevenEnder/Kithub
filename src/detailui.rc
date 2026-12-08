@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<!--
+    「详情窗口」共用的界面描述：PR 详情与 Issue 详情都用它。
+    两者动作名一致（reload / copy_link / open_in_browser / close_window），
+    所以一份 .rc 就够，不必维护两份几乎相同的文件。
+    装到 share/kxmlgui5/kithub/。
+-->
+<gui name="detail" version="2" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_in_browser"/>
+      <Action name="copy_link"/>
+      <Action name="post_comment"/>
+      <Action name="toggle_state"/>
+      <Action name="submit_review"/>
+      <Separator/>
+      <Action name="close_window"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="reload"/>
+      <Separator/>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload"/>
+    <Separator/>
+    <Action name="open_in_browser"/>
+    <Action name="copy_link"/>
+    <Action name="post_comment"/>
+    <Action name="toggle_state"/>
+    <Action name="submit_review"/>
+    <Separator/>
+    <Action name="close_window"/>
+  </ToolBar>
+</gui>

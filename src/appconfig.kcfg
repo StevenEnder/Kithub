@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+                          http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name="kithubrc"/>
+
+  <group name="General">
+    <!-- 上次查看的仓库，下次启动自动回到那里 -->
+    <entry name="lastRepo" type="String">
+      <default code="QString()"/>
+      <label>上次打开的 GitHub 仓库</label>
+    </entry>
+
+    <!-- 桌面菜单的「打开最近的本地仓库」动作读这一项 -->
+    <entry name="lastLocalRepo" type="String">
+      <default code="QString()"/>
+      <label>上次打开的本地 git 仓库目录</label>
+    </entry>
+
+    <!-- KDE 通知中心：新通知与写操作结果推送 -->
+    <entry name="systemNotifications" type="Bool">
+      <default>true</default>
+      <label>显示系统通知</label>
+    </entry>
+  </group>
+</kcfg>

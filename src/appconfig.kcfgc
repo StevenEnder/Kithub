@@ -1,0 +1,4 @@
+File=appconfig.kcfg
+ClassName=AppConfig
+Singleton=true
+Mutators=true

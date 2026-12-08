@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    AppStream 元数据：软件中心（Discover / GNOME Software）读这里。
+    <id> 必须等于 desktop 文件名去掉 .desktop，也必须等于 KAboutData 的 desktopFileName。
+-->
+<component type="desktop-application">
+  <id>io.github.kithub</id>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Kithub</name>
+  <summary>原生 KDE GitHub 客户端，同时管理本地 Git 仓库</summary>
+
+  <description>
+    <p>Kithub 是一个用 Qt 6 + KDE Frameworks 6 写的 GitHub 桌面客户端，既浏览 GitHub，也管理本地 Git 仓库。文件编辑器基于 KTextEditor（Kate 的引擎）。</p>
+    <p>远端协作：登录后列出仓库（含私有）与代码目录树、概览与 README、Issues 与拉取请求（逐文件 diff、行内评论线程、评审与状态管理）、Release 与可下载资产、通知直达对应窗口。写操作（发表/回复评论、提交评审、关闭 Issue、编辑与上传文件）均需二次确认；登录支持 OAuth 设备码流程，不必手动粘贴令牌。</p>
+    <p>本地干活：打开任意本地仓库，勾选文件即暂存、看真实 diff、切分支、拉取与推送、填信息提交；冲突可逐块选我方/对方/两边都要，提交历史带分叉图。所有 git 操作通过系统 git 完成。</p>
+    <p>编辑器：459 种语言语法高亮（按扩展名自动匹配）、行号与代码折叠、多标签页与分屏对比。</p>
+  </description>
+
+  <launchable type="desktop-id">io.github.kithub.desktop</launchable>
+
+  <url type="homepage">https://github.com/StevenEnder</url>
+
+  <developer id="io.github">
+    <name>Steven</name>
+  </developer>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.2.0" date="2026-12-08">
+      <description>
+        <p>文件编辑器升级为多标签页，每个标签独立路径、语法模式与编辑状态，支持分屏对比。</p>
+        <p>补齐行内评论与评审线程、关闭 Issue/PR、代码浏览器、Release 下载、KNotification 通知、二进制文件上传；修复目录树逐层展开。</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-12-07">
+      <description>
+        <p>GitHub 浏览（仓库 / Issues / PR diff / 通知直达）与本地 Git 管理（克隆 / 分支 / 暂存 / 提交 / 拉取 / 推送 / 逐块冲突解决 / 提交历史）。</p>
+      </description>
+    </release>
+  </releases>
+</component>
