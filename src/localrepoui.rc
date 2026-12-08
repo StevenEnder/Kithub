@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<!-- 本地仓库窗口的界面描述，装到 share/kxmlgui5/kithub/ -->
+<gui name="localrepo" version="2" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_repo"/>
+      <Action name="clone"/>
+      <Separator/>
+      <Action name="open_terminal"/>
+      <Action name="copy_path"/>
+      <Separator/>
+      <Action name="close_window"/>
+    </Menu>
+    <Menu name="repository">
+      <text>&amp;仓库</text>
+      <Action name="refresh"/>
+      <Separator/>
+      <Action name="stage_all"/>
+      <Action name="unstage_all"/>
+      <Separator/>
+      <Action name="pull"/>
+      <Action name="push"/>
+      <Separator/>
+      <Action name="history"/>
+      <Action name="conflicts"/>
+      <Separator/>
+      <Action name="open_remote"/>
+    </Menu>
+    <Menu name="settings">
+      <text>&amp;设置</text>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="open_repo"/>
+    <Action name="clone"/>
+    <Separator/>
+    <Action name="refresh"/>
+    <Action name="stage_all"/>
+    <Action name="unstage_all"/>
+    <Separator/>
+    <Action name="pull"/>
+    <Action name="push"/>
+    <Separator/>
+    <Action name="history"/>
+    <Action name="conflicts"/>
+    <Separator/>
+    <Action name="open_terminal"/>
+    <Action name="open_remote"/>
+  </ToolBar>
+</gui>

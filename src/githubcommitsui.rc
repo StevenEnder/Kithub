@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="githubcommits" version="1" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file">
+      <text>&amp;文件</text>
+      <Action name="open_commit"/>
+      <Separator/>
+      <Action name="close_window"/>
+    </Menu>
+    <Menu name="view">
+      <text>&amp;视图</text>
+      <Action name="reload"/>
+      <Separator/>
+      <Action name="show_toolbar"/>
+      <Action name="show_statusbar"/>
+    </Menu>
+    <Menu name="commit">
+      <text>&amp;提交</text>
+      <Action name="copy_hash"/>
+    </Menu>
+    <Merge/>
+  </MenuBar>
+  <ToolBar name="mainToolBar">
+    <text>主工具栏</text>
+    <Action name="reload"/>
+    <Separator/>
+    <Action name="copy_hash"/>
+    <Action name="open_commit"/>
+    <Separator/>
+    <Action name="close_window"/>
+  </ToolBar>
+</gui>
