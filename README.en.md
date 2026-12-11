@@ -1,5 +1,7 @@
 # Kithub
 
+> 🌐 **Language / 语言**：**English** ｜ [简体中文](README.md)
+
 **Version 1.2.0 · 2026-12-09**
 
 ❤️A native KDE desktop application that manages **GitHub collaboration**💻 and **local Git repositories**📦 in one place.

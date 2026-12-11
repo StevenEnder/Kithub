@@ -1,5 +1,7 @@
 # Kithub
 
+> 🌐 **语言 / Language**：**简体中文** ｜ [English](README.en.md)
+
 **版本 1.2.0 · 2026-12-09**
 
 ❤️一个原生 KDE 桌面应用：在 Linux 上同时管理 **GitHub 在线协作**💻 和 **本地 Git 仓库**📦。
