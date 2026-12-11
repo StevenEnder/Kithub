@@ -18,6 +18,12 @@
       <label>上次打开的本地 git 仓库目录</label>
     </entry>
 
+    <!-- 欢迎页：最近打开的 GitHub 仓库（最多 8 条） -->
+    <entry name="recentRepos" type="StringList">
+      <default/>
+      <label>最近打开的仓库</label>
+    </entry>
+
     <!-- KDE 通知中心：新通知与写操作结果推送 -->
     <entry name="systemNotifications" type="Bool">
       <default>true</default>

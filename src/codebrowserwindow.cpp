@@ -36,6 +36,7 @@
 #include <QStatusBar>
 #include <QTreeWidget>
 #include <QUrl>
+#include <QPointer>
 
 namespace
 {
@@ -149,6 +150,8 @@ void CodeBrowserWindow::setupActions()
 
 void CodeBrowserWindow::reload()
 {
+    ++m_generation;   // 让在途的目录加载回调失效（树已清空，item 指针不能再碰）
+    m_loadingDirs.clear();
     m_tree->clear();
     m_currentPath.clear();
     m_pathEdit->clear();
@@ -173,8 +176,12 @@ void CodeBrowserWindow::loadDirectory(const QString &path, QTreeWidgetItem *pare
     const QString apiPath = path.isEmpty()
         ? QStringLiteral("/repos/%1/contents").arg(m_repo)
         : QStringLiteral("/repos/%1/contents/%2").arg(m_repo, path);
+    // 窗口和树节点都可能在请求在途时被销毁
+    QPointer<CodeBrowserWindow> guard(this);
+    const int generation = m_generation;
     m_client->get(apiPath,
-                  [this, path, parentItem](const QJsonDocument &doc, const QString &error) {
+                  [this, guard, path, parentItem, generation](const QJsonDocument &doc, const QString &error) {
+                      if (!guard || generation != m_generation) return;
                       m_loadingDirs.remove(path);
                       if (!error.isEmpty()) {
                           statusBar()->showMessage(error, 8000);

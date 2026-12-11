@@ -13,6 +13,7 @@
 
 class GitHubClient;
 class LanguageBar;
+class RepoWorkspace;
 class LocalRepoWindow;
 class OAuthFlow;
 class QLineEdit;
@@ -41,6 +42,14 @@ public:
 
     /** 切换右侧标签页（0 概览 / 1 Issues / 2 拉取请求 / 3 通知） */
     void selectTab(int index);
+    /** 截图自检用：再开一个仓库标签 */
+    void openRepoForSelfTest(const QString &fullName);
+    /** 截图自检用：切到指定仓库标签 */
+    void selectWorkspaceForSelfTest(int index);
+
+    /** 欢迎页等外部组件请求打开这些窗口（public 供 main.cpp 接线） */
+    void openSearch();
+    void openProfile();
 
 private Q_SLOTS:
     void refresh();
@@ -66,38 +75,29 @@ private Q_SLOTS:
     void openReleases();
     void toggleSystemNotifications();
     void startOAuthDeviceFlow();
+    void openWelcome();
+    void openDiscussions();
+    void openSettings();
+    void rememberRecentRepo(const QString &fullName);
+    void newWorkspaceTab();
+    void closeWorkspaceTab();
 
 private:
     void setupActions();
     void buildUi();
+    RepoWorkspace *currentWorkspace() const;
+    RepoWorkspace *addWorkspace(const QString &title, const QString &initialRepo = QString());
 
     void loadRepositories();
     void loadRepository(const QString &fullName);
-    void loadReadme(const QString &fullName);
-    void loadLanguages(const QString &fullName);
-    void loadIssues(const QString &fullName);
-    void loadPullRequests(const QString &fullName);
-    void loadNotifications();
 
-    void fillList(QTreeWidget *tree, const QJsonArray &items, bool onlyPullRequests, bool notifications);
-    void showOverviewMarkdown(const QString &markdown);
     void setBusy(bool busy);
-    void beginTask();
-    void endTask();
     void updateRateLimit(int remaining, int limit);
     void handleTokenRejected();
     void openUrl(const QString &url);
 
     GitHubClient *m_client;
 
-    QLineEdit *m_filter = nullptr;
-    QListWidget *m_repos = nullptr;
-    QTabWidget *m_tabs = nullptr;
-    QTextBrowser *m_overview = nullptr;
-    LanguageBar *m_languageBar = nullptr;
-    QTreeWidget *m_issues = nullptr;
-    QTreeWidget *m_pulls = nullptr;
-    QTreeWidget *m_notifications = nullptr;
     QLabel *m_rateLabel = nullptr;
 
     QAction *m_refreshAction = nullptr;
@@ -110,10 +110,14 @@ private:
     QAction *m_browseCodeAction = nullptr;
     QAction *m_releasesAction = nullptr;
     QAction *m_notifyAction = nullptr;
+    QAction *m_welcomeAction = nullptr;
+    QAction *m_profileAction = nullptr;
+    QAction *m_discussionsAction = nullptr;
+    QAction *m_settingsWindowAction = nullptr;
+    QAction *m_searchAction = nullptr;
 
-    QString m_currentRepo;
+    QTabWidget *m_workspaceTabs = nullptr;
+
     QPointer<LocalRepoWindow> m_localRepoWindow;
 
-    int m_pending = 0;
-    int m_lastNotificationCount = -1;
 };

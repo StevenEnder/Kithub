@@ -1,0 +1,2443 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Steven
+# This file is distributed under the same license as the kithub package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: kithub 1.2.0\n"
+"Report-Msgid-Bugs-To: https://github.com/StevenEnder\n"
+"POT-Creation-Date: 2026-12-09 22:56+0800\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/main.cpp:54 src/notificationhelper.cpp:32 src/notificationhelper.cpp:44
+#: src/notificationhelper.cpp:56
+msgid "Kithub"
+msgstr ""
+
+#: src/main.cpp:56
+msgid "原生 KDE GitHub 客户端：在线协作 + 本地 Git + Kate 引擎编辑器"
+msgstr ""
+
+#: src/main.cpp:58
+msgid "© 2026 Steven"
+msgstr ""
+
+#: src/main.cpp:60
+msgid ""
+"<p>一个窗口里完成 GitHub 浏览与本地 Git 干活：仓库与代码树、Issues、拉取请"
+"求、行内评论与评审、Release 下载、通知；本地克隆、分支、暂存、提交、拉取推"
+"送、逐块冲突解决与分叉提交历史图。</p><p>文件编辑器基于 KTextEditor（Kate 引"
+"擎），支持 459 种语言语法高亮、多标签页与分屏；登录支持 OAuth 设备码流程，无"
+"需手动粘贴令牌。</p>"
+msgstr ""
+
+#: src/main.cpp:65
+msgid "Steven"
+msgstr ""
+
+#: src/main.cpp:65
+msgid "维护者 / 开发"
+msgstr ""
+
+#: src/main.cpp:68
+msgid "Qt 6"
+msgstr ""
+
+#: src/main.cpp:68
+msgid "界面与网络基础库"
+msgstr ""
+
+#: src/main.cpp:70
+msgid "KDE Frameworks 6"
+msgstr ""
+
+#: src/main.cpp:70
+msgid "KXmlGui / KI18n / KConfig / KNotifications"
+msgstr ""
+
+#: src/main.cpp:72
+msgid "KTextEditor"
+msgstr ""
+
+#: src/main.cpp:72
+msgid "Kate 的编辑引擎：语法高亮、行号、折叠、多视图"
+msgstr ""
+
+#: src/main.cpp:74
+msgid "KSyntaxHighlighting"
+msgstr ""
+
+#: src/main.cpp:74
+msgid "459 种编程语言的语法定义"
+msgstr ""
+
+#: src/main.cpp:85
+msgid ""
+"原生 KDE GitHub 客户端：仓库 / Issues / PR / 代码浏览 / Release / 本地 Git / "
+"多标签编辑器"
+msgstr ""
+
+#: src/main.cpp:87
+msgid "不开窗口，只打一次 API 请求验证网络与令牌"
+msgstr ""
+
+#: src/main.cpp:89
+msgid "打开一个本地 Git 仓库目录（克隆/切分支/提交）"
+msgstr ""
+
+#: src/main.cpp:92
+msgid "打开上次使用过的本地仓库（桌面菜单快捷动作用）"
+msgstr ""
+
+#: src/main.cpp:94
+msgid "打开某个仓库的冲突解决窗口"
+msgstr ""
+
+#: src/main.cpp:97
+msgid "打开某个仓库的提交历史窗口"
+msgstr ""
+
+#: src/main.cpp:100
+msgid "只打印某个目录的 git 状态后退出（自检用）"
+msgstr ""
+
+#: src/main.cpp:103
+msgid "直接打开某个 issue，格式 owner/repo#123"
+msgstr ""
+
+#: src/main.cpp:106
+msgid "直接打开某个拉取请求，格式 owner/repo#123"
+msgstr ""
+
+#: src/main.cpp:108
+msgid "打开欢迎页"
+msgstr ""
+
+#: src/main.cpp:109
+msgid "打开我的主页"
+msgstr ""
+
+#: src/main.cpp:110
+msgid "打开仓库搜索"
+msgstr ""
+
+#: src/main.cpp:112
+msgid "打开讨论页，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:114
+msgid "打开设置页，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:116
+msgid "打开 GitHub Release 与下载窗口，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:119
+msgid "打开 GitHub 代码浏览器，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:122
+msgid "打开某个 GitHub 仓库的提交历史，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:125
+msgid "打开某个仓库的设置编辑对话框，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:128
+msgid "打开某个仓库的文件编辑对话框，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:131
+msgid "启动时直接打开指定仓库，格式 owner/repo"
+msgstr ""
+
+#: src/main.cpp:134
+msgid "启动后把窗口截图存到指定路径并退出（开发自检用）"
+msgstr ""
+
+#: src/mainwindow.cpp:67
+msgctxt "@title:window"
+msgid "Kithub"
+msgstr ""
+
+#: src/mainwindow.cpp:71
+msgid "API 余量：未知"
+msgstr ""
+
+#: src/mainwindow.cpp:75 src/mainwindow.cpp:633 src/profilewindow.cpp:95
+#: src/searchwindow.cpp:112
+msgid "仓库"
+msgstr ""
+
+#: src/mainwindow.cpp:152 src/pullrequestwindow.cpp:147 src/issuewindow.cpp:64
+#: src/localrepowindow.cpp:194 src/historywindow.cpp:90
+#: src/githubcommitswindow.cpp:113 src/codebrowserwindow.cpp:135
+#: src/welcomewindow.cpp:125 src/profilewindow.cpp:113
+#: src/discussionwindow.cpp:93 src/settingswindow.cpp:125
+#: src/releasewindow.cpp:134
+msgid "刷新"
+msgstr ""
+
+#: src/mainwindow.cpp:157 src/localrepowindow.cpp:185 src/welcomewindow.cpp:82
+msgid "打开仓库…"
+msgstr ""
+
+#: src/mainwindow.cpp:162
+msgid "本地仓库…"
+msgstr ""
+
+#: src/mainwindow.cpp:167
+msgid "编辑仓库设置…"
+msgstr ""
+
+#: src/mainwindow.cpp:173
+msgid "编辑/新建文件…"
+msgstr ""
+
+#: src/mainwindow.cpp:179 src/welcomewindow.cpp:83
+msgid "搜索仓库…"
+msgstr ""
+
+#: src/mainwindow.cpp:185
+msgid "新建仓库标签页"
+msgstr ""
+
+#: src/mainwindow.cpp:190 src/fileeditdialog.cpp:160
+msgid "关闭当前标签页"
+msgstr ""
+
+#: src/mainwindow.cpp:195
+msgid "欢迎页"
+msgstr ""
+
+#: src/mainwindow.cpp:200 src/welcomewindow.cpp:84
+msgid "我的主页"
+msgstr ""
+
+#: src/mainwindow.cpp:205
+msgid "讨论…"
+msgstr ""
+
+#: src/mainwindow.cpp:210
+msgid "仓库设置…"
+msgstr ""
+
+#: src/mainwindow.cpp:215
+msgid "Release 与下载…"
+msgstr ""
+
+#: src/mainwindow.cpp:221
+msgid "浏览代码…"
+msgstr ""
+
+#: src/mainwindow.cpp:227
+msgid "查看提交历史…"
+msgstr ""
+
+#: src/mainwindow.cpp:233
+msgid "打开上次的仓库"
+msgstr ""
+
+#: src/mainwindow.cpp:238 src/welcomewindow.cpp:86
+msgid "设置访问令牌…"
+msgstr ""
+
+#: src/mainwindow.cpp:243
+msgid "在浏览器打开当前仓库"
+msgstr ""
+
+#: src/mainwindow.cpp:248
+msgid "复制仓库网址"
+msgstr ""
+
+#: src/mainwindow.cpp:253
+msgid "复制仓库名"
+msgstr ""
+
+#: src/mainwindow.cpp:265 src/repoworkspace.cpp:363
+msgid "概览"
+msgstr ""
+
+#: src/mainwindow.cpp:266 src/repoworkspace.cpp:377
+msgid "Issues"
+msgstr ""
+
+#: src/mainwindow.cpp:267 src/repoworkspace.cpp:378
+msgid "拉取请求"
+msgstr ""
+
+#: src/mainwindow.cpp:268 src/repoworkspace.cpp:379
+msgid "通知"
+msgstr ""
+
+#: src/mainwindow.cpp:292
+msgid "使用 GitHub 登录（设备码）…"
+msgstr ""
+
+#: src/mainwindow.cpp:296
+msgid "系统通知"
+msgstr ""
+
+#: src/mainwindow.cpp:308 src/welcomewindow.cpp:181
+msgid "打开仓库"
+msgstr ""
+
+#: src/mainwindow.cpp:309
+msgid "输入 owner/repo 或完整 URL："
+msgstr ""
+
+#: src/mainwindow.cpp:319
+msgid "格式应为 owner/repo，例如 octocat/Hello-World"
+msgstr ""
+
+#: src/mainwindow.cpp:319
+msgid "看不懂这个仓库名"
+msgstr ""
+
+#: src/mainwindow.cpp:328 src/welcomewindow.cpp:196
+msgid "设置访问令牌"
+msgstr ""
+
+#: src/mainwindow.cpp:329
+msgid ""
+"粘贴 GitHub Personal Access Token（只需 repo 与 notifications 读权限）："
+msgstr ""
+
+#: src/mainwindow.cpp:339
+msgid ""
+"无法写入 %1\n"
+"请检查目录权限。"
+msgstr ""
+
+#: src/mainwindow.cpp:340 src/mergeconflictwindow.cpp:447
+#: src/mergeconflictwindow.cpp:452 src/repoeditdialog.cpp:211
+#: src/settingswindow.cpp:248
+msgid "保存失败"
+msgstr ""
+
+#: src/mainwindow.cpp:345
+msgid "令牌已保存（0600 权限）"
+msgstr ""
+
+#: src/mainwindow.cpp:353
+msgid ""
+"GitHub 拒绝了当前令牌（401）。\n"
+"令牌可能已过期或被撤销，请重新生成后填写。"
+msgstr ""
+
+#: src/mainwindow.cpp:355
+msgid "认证失败"
+msgstr ""
+
+#: src/mainwindow.cpp:359
+msgid "API 余量 %1/%2"
+msgstr ""
+
+#: src/mainwindow.cpp:377
+msgid ""
+"请在浏览器打开 <b>%1</b>，并输入设备码 <b>%2</b>。<br><br>授权完成后回到这"
+"里，程序会自动获取令牌。"
+msgstr ""
+
+#: src/mainwindow.cpp:380
+msgid "GitHub 设备授权"
+msgstr ""
+
+#: src/mainwindow.cpp:380
+msgid "已授权，继续"
+msgstr ""
+
+#: src/mainwindow.cpp:380 src/pullrequestwindow.cpp:327
+#: src/pullrequestwindow.cpp:445 src/pullrequestwindow.cpp:508
+#: src/pullrequestwindow.cpp:540 src/pullrequestwindow.cpp:585
+#: src/issuewindow.cpp:223 src/issuewindow.cpp:262 src/repoeditdialog.cpp:198
+#: src/fileeditdialog.cpp:463 src/fileeditdialog.cpp:530
+#: src/discussionwindow.cpp:236 src/settingswindow.cpp:236
+#: src/settingswindow.cpp:256
+msgid "取消"
+msgstr ""
+
+#: src/mainwindow.cpp:388
+msgid "登录成功，令牌已保存。"
+msgstr ""
+
+#: src/mainwindow.cpp:393
+msgid "设备授权失败"
+msgstr ""
+
+#: src/mainwindow.cpp:402
+msgid "系统通知已开启"
+msgstr ""
+
+#: src/mainwindow.cpp:402
+msgid "系统通知已关闭"
+msgstr ""
+
+#: src/mainwindow.cpp:482
+msgid "还没有打开过 GitHub 仓库。"
+msgstr ""
+
+#: src/mainwindow.cpp:558
+msgid "仓库设置已提交"
+msgstr ""
+
+#: src/mainwindow.cpp:585
+msgid "仓库网址已复制"
+msgstr ""
+
+#: src/mainwindow.cpp:593
+msgid "仓库名已复制"
+msgstr ""
+
+#: src/diffview.cpp:151
+msgid ""
+"GitHub 没有为这个文件提供 patch。\n"
+"\n"
+"常见原因：二进制文件、改动太大（>300 个文件或单文件改动过多）、\n"
+"或者只是重命名/权限变更。\n"
+"\n"
+"文件：%1"
+msgstr ""
+
+#: src/diffview.cpp:163
+msgid "…（还有 %1 行未显示）"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:76 src/issuewindow.cpp:54
+#: src/githubcommitswindow.cpp:80 src/profilewindow.cpp:62
+#: src/profilewindow.cpp:123 src/discussionwindow.cpp:107
+#: src/releasewindow.cpp:165
+msgid "加载中…"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:76 src/pullrequestwindow.cpp:234
+#: src/issuewindow.cpp:54 src/issuewindow.cpp:143
+msgid "%1 #%2 — %3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:106
+msgid "行内评论"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:120
+msgid "回复选中评论"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:152 src/issuewindow.cpp:69
+msgid "在浏览器里打开"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:157 src/issuewindow.cpp:74
+msgid "复制网页链接"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:178
+msgid "发表讨论评论…"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:183 src/pullrequestwindow.cpp:225
+msgid "关闭拉取请求"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:187
+msgid "提交评审…"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:191 src/pullrequestwindow.cpp:535
+#: src/issuewindow.cpp:104 src/issuewindow.cpp:218 src/localrepowindow.cpp:257
+#: src/mergeconflictwindow.cpp:176 src/historywindow.cpp:125
+#: src/githubcommitswindow.cpp:143
+msgid "关闭"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:198 src/issuewindow.cpp:111
+msgid "正在加载 #%1 …"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:209 src/issuewindow.cpp:120
+msgid ""
+"# #%1\n"
+"\n"
+"*加载失败：%2*"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:225
+msgid "重新打开拉取请求"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:238 src/issuewindow.cpp:147
+msgid "未知作者"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:240
+msgid "（草稿）"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:237
+msgid ""
+"**%1** · `%2`%3 · `%4` → `%5`\n"
+"\n"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:243
+msgid ""
+"`+%1` `-%2` · %3 个文件 · 更新于 %4\n"
+"\n"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:247 src/issuewindow.cpp:163
+msgid "*作者没有写描述。*"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:249
+msgid ""
+"\n"
+"\n"
+"[在浏览器里查看评论与评审](%1)"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:290
+msgid "%1（原名 %2）"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:295
+msgid "%1 个文件 · +%2 −%3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:300
+msgid "这个拉取请求没有文件改动。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:316 src/issuewindow.cpp:246
+msgid "发表评论需要访问令牌，请先在「设置 → 设置访问令牌…」里填入。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:317 src/pullrequestwindow.cpp:424
+#: src/pullrequestwindow.cpp:497 src/pullrequestwindow.cpp:530
+#: src/pullrequestwindow.cpp:562 src/issuewindow.cpp:213
+#: src/issuewindow.cpp:247 src/fileeditdialog.cpp:498
+msgid "需要令牌"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:320
+msgid "评论将发表到 PR %1 #%2 的讨论区"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:326
+msgid ""
+"即将在 <b>%1 #%2</b> 发表讨论评论：\n"
+"\n"
+"%3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:327 src/issuewindow.cpp:262
+msgid "确认发表评论"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:327 src/pullrequestwindow.cpp:445
+#: src/issuewindow.cpp:262
+msgid "发表"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:335 src/issuewindow.cpp:271
+msgid "评论已发表"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:337 src/pullrequestwindow.cpp:465
+#: src/issuewindow.cpp:274
+msgid "发表失败"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:346 src/issuewindow.cpp:283
+msgid "已复制网页链接"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:363
+msgid "评论加载失败"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:394
+msgid "PR"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:394
+msgid "%1 · %2:%3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:413
+msgid "行内评论（%1 个线程）"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:424
+msgid "发表行内评论需要访问令牌。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:429
+msgid "请先选择一个文件，才能在那一行发表评论。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:434
+msgid "当前文件没有路径信息，无法发表行内评论。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:438
+msgid "评论将发表在 %1 第 %2 行"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:444
+msgid "即将在 <b>%1:%2</b> 发表行内评论：\\n\\n%3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:445
+msgid "确认发表行内评论"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:462
+msgid "行内评论已发表"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:480
+msgid "请先选中一条评论。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:497
+msgid "回复评论需要访问令牌。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:501
+msgid "回复线程 #%1：%2"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:507
+msgid "即将回复评论线程 #%1：\\n\\n%2"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:508
+msgid "确认回复"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:508
+msgid "回复"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:518
+msgid "回复已发表"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:521
+msgid "回复失败"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:530
+msgid "修改 PR 状态需要访问令牌。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:535 src/issuewindow.cpp:218
+msgid "重新打开"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:538
+msgid "即将<b>%1</b> PR #%2。这个操作会真实改动远端仓库。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:540
+msgid "确认修改 PR 状态"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:551 src/issuewindow.cpp:235
+msgid "状态已更新"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:554 src/issuewindow.cpp:238
+msgid "修改失败"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:562
+msgid "提交评审需要访问令牌。"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:568
+msgid ""
+"要提交哪种评审？\n"
+"\n"
+"「批准」= APPROVE\n"
+"「请求修改」= REQUEST_CHANGES\n"
+"「评论」= COMMENT"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:569
+msgid "提交评审"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:569
+msgid "批准"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:569
+msgid "请求修改"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:569 src/discussionwindow.cpp:204
+msgid "评论"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:574
+msgid "评审意见将提交到 PR #%1"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:583
+msgid ""
+"即将向 PR #%1 提交<b>%2</b>评审：\n"
+"\n"
+"%3"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:585
+msgid "确认提交评审"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:585
+msgid "提交"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:594
+msgid "评审已提交"
+msgstr ""
+
+#: src/pullrequestwindow.cpp:596
+msgid "提交评审失败"
+msgstr ""
+
+#: src/issuewindow.cpp:95
+msgid "发表评论…"
+msgstr ""
+
+#: src/issuewindow.cpp:100 src/issuewindow.cpp:132
+msgid "关闭 Issue"
+msgstr ""
+
+#: src/issuewindow.cpp:132
+msgid "重新打开 Issue"
+msgstr ""
+
+#: src/issuewindow.cpp:149
+msgid "（这是拉取请求）"
+msgstr ""
+
+#: src/issuewindow.cpp:146
+msgid ""
+"**%1** · `%2`%3 · 创建于 %4\n"
+"\n"
+msgstr ""
+
+#: src/issuewindow.cpp:159
+msgid ""
+"标签：%1\n"
+"\n"
+msgstr ""
+
+#: src/issuewindow.cpp:165
+msgid ""
+"\n"
+"\n"
+"[在浏览器里查看完整讨论](%1)"
+msgstr ""
+
+#: src/issuewindow.cpp:173
+msgid "%1 条评论"
+msgstr ""
+
+#: src/issuewindow.cpp:173
+msgid "没有评论"
+msgstr ""
+
+#: src/issuewindow.cpp:191
+msgid ""
+"## 评论（%1）\n"
+"\n"
+msgstr ""
+
+#: src/issuewindow.cpp:197
+msgid ""
+"### %1 · %2\n"
+"\n"
+msgstr ""
+
+#: src/issuewindow.cpp:213
+msgid "修改 Issue 状态需要访问令牌。"
+msgstr ""
+
+#: src/issuewindow.cpp:221
+msgid "即将<b>%1</b> %2 #%3。这个操作会真实改动远端仓库。"
+msgstr ""
+
+#: src/issuewindow.cpp:223
+msgid "确认修改 Issue 状态"
+msgstr ""
+
+#: src/issuewindow.cpp:251
+msgid "评论将发表到 %1 #%2"
+msgstr ""
+
+#: src/issuewindow.cpp:261
+msgid ""
+"即将在 <b>%1 #%2</b> 发表评论：\n"
+"\n"
+"%3"
+msgstr ""
+
+#: src/gitrunner.cpp:28
+msgid "git 执行失败（退出码 %1）"
+msgstr ""
+
+#: src/localrepowindow.cpp:72
+msgid "未打开"
+msgstr ""
+
+#: src/localrepowindow.cpp:72 src/localrepowindow.cpp:384
+msgid "本地仓库 — %1"
+msgstr ""
+
+#: src/localrepowindow.cpp:76
+msgid "先打开一个 Git 仓库（文件 → 打开仓库…），或者直接克隆一个到本地。"
+msgstr ""
+
+#: src/localrepowindow.cpp:89
+msgid "未打开仓库"
+msgstr ""
+
+#: src/localrepowindow.cpp:93
+msgid "打开…"
+msgstr ""
+
+#: src/localrepowindow.cpp:97 src/localrepowindow.cpp:190
+msgid "克隆…"
+msgstr ""
+
+#: src/localrepowindow.cpp:108
+msgid "分支"
+msgstr ""
+
+#: src/localrepowindow.cpp:114
+msgid "切换到选中分支"
+msgstr ""
+
+#: src/localrepowindow.cpp:128
+msgid "状态"
+msgstr ""
+
+#: src/localrepowindow.cpp:128 src/releasewindow.cpp:113
+msgid "文件"
+msgstr ""
+
+#: src/localrepowindow.cpp:137 src/localrepowindow.cpp:217
+msgid "全部暂存"
+msgstr ""
+
+#: src/localrepowindow.cpp:139 src/localrepowindow.cpp:221
+msgid "全部取消暂存"
+msgstr ""
+
+#: src/localrepowindow.cpp:165
+msgid "提交信息（第一行是标题，空行之后是正文）"
+msgstr ""
+
+#: src/localrepowindow.cpp:170
+msgid "提交已暂存"
+msgstr ""
+
+#: src/localrepowindow.cpp:199
+msgid "拉取"
+msgstr ""
+
+#: src/localrepowindow.cpp:203
+msgid "推送"
+msgstr ""
+
+#: src/localrepowindow.cpp:207
+msgid "提交历史…"
+msgstr ""
+
+#: src/localrepowindow.cpp:212 src/localrepowindow.cpp:495
+msgid "解决冲突…"
+msgstr ""
+
+#: src/localrepowindow.cpp:225
+msgid "在终端打开"
+msgstr ""
+
+#: src/localrepowindow.cpp:230
+msgid "复制仓库路径"
+msgstr ""
+
+#: src/localrepowindow.cpp:234
+msgid "在浏览器打开远端"
+msgstr ""
+
+#: src/localrepowindow.cpp:293
+msgid "已在终端打开 %1"
+msgstr ""
+
+#: src/localrepowindow.cpp:298
+msgid "没有找到终端，已用文件管理器打开目录"
+msgstr ""
+
+#: src/localrepowindow.cpp:307
+msgid "已复制仓库路径：%1"
+msgstr ""
+
+#: src/localrepowindow.cpp:333
+msgid "远端地址不是 GitHub HTTP 格式，无法在浏览器打开"
+msgstr ""
+
+#: src/localrepowindow.cpp:340
+msgid "选择 Git 仓库目录"
+msgstr ""
+
+#: src/localrepowindow.cpp:350
+msgid "不是一个目录：%1"
+msgstr ""
+
+#: src/localrepowindow.cpp:350
+msgid "打不开"
+msgstr ""
+
+#: src/localrepowindow.cpp:362
+msgid ""
+"%1\n"
+"\n"
+"这个目录不是 Git 仓库。可以用「克隆…」从 GitHub 拉一个下来，或在终端里 git "
+"init。"
+msgstr ""
+
+#: src/localrepowindow.cpp:365
+msgid "不是仓库"
+msgstr ""
+
+#: src/localrepowindow.cpp:426
+msgid "%1（远程）"
+msgstr ""
+
+#: src/localrepowindow.cpp:442
+msgid "读取状态失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:456
+msgid "%1 ← %2"
+msgstr ""
+
+#: src/localrepowindow.cpp:470
+msgid "工作区是干净的，没有待提交的改动。"
+msgstr ""
+
+#: src/localrepowindow.cpp:475
+msgid "HEAD 分离"
+msgstr ""
+
+#: src/localrepowindow.cpp:478
+msgid "（↑%1 ↓%2）"
+msgstr ""
+
+#: src/localrepowindow.cpp:481
+msgid "  ⇢ %1"
+msgstr ""
+
+#: src/localrepowindow.cpp:494
+msgid "解决冲突（%1）…"
+msgstr ""
+
+#: src/localrepowindow.cpp:499
+msgid "有 %1 个文件处于冲突状态，提交前必须解决"
+msgstr ""
+
+#: src/localrepowindow.cpp:501
+msgid "%1 个改动，%2 个已暂存"
+msgstr ""
+
+#: src/localrepowindow.cpp:510
+msgid "选一个文件看改动。"
+msgstr ""
+
+#: src/localrepowindow.cpp:523
+msgid ""
+"%1 处于冲突状态，没有可展示的普通 diff。\n"
+"\n"
+"用「仓库 → 解决冲突…」逐块选我方/对方，解决后再看这里的改动。"
+msgstr ""
+
+#: src/localrepowindow.cpp:538
+msgid "这个文件没有已暂存的改动。"
+msgstr ""
+
+#: src/localrepowindow.cpp:539
+msgid "这个文件在工作区没有改动（可能已全部暂存）。"
+msgstr ""
+
+#: src/localrepowindow.cpp:571
+msgid "暂存失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:579 src/localrepowindow.cpp:606
+msgid "取消暂存失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:593
+msgid "全部暂存失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:625
+msgid "先勾选要提交的文件（勾选即暂存）"
+msgstr ""
+
+#: src/localrepowindow.cpp:626
+msgid "写一句提交信息"
+msgstr ""
+
+#: src/localrepowindow.cpp:640
+msgid "正在提交…"
+msgstr ""
+
+#: src/localrepowindow.cpp:648 src/fileeditdialog.cpp:490
+msgid "提交失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:652
+msgid "已提交"
+msgstr ""
+
+#: src/localrepowindow.cpp:663
+msgid "正在拉取…"
+msgstr ""
+
+#: src/localrepowindow.cpp:668
+msgid "拉取失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:671
+msgid "已拉取"
+msgstr ""
+
+#: src/localrepowindow.cpp:682
+msgid "正在推送…"
+msgstr ""
+
+#: src/localrepowindow.cpp:686
+msgid "已推送"
+msgstr ""
+
+#: src/localrepowindow.cpp:696 src/localrepowindow.cpp:704
+msgid "推送失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:696
+msgid "已有上游分支但推送仍失败，检查权限或先拉取。"
+msgstr ""
+
+#: src/localrepowindow.cpp:707
+msgid "已推送并建立上游"
+msgstr ""
+
+#: src/localrepowindow.cpp:741
+msgid "切换分支失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:744
+msgid "已切到 %1"
+msgstr ""
+
+#: src/localrepowindow.cpp:752
+msgid "克隆仓库"
+msgstr ""
+
+#: src/localrepowindow.cpp:759
+msgid "本地目录（留空则用仓库名）"
+msgstr ""
+
+#: src/localrepowindow.cpp:761
+msgid "仓库地址"
+msgstr ""
+
+#: src/localrepowindow.cpp:763
+msgid "克隆到"
+msgstr ""
+
+#: src/localrepowindow.cpp:767
+msgid "浏览…"
+msgstr ""
+
+#: src/localrepowindow.cpp:769
+msgid "选择克隆目标目录"
+msgstr ""
+
+#: src/localrepowindow.cpp:802
+msgid "目标目录已存在且非空：%1"
+msgstr ""
+
+#: src/localrepowindow.cpp:802
+msgid "不覆盖已有目录"
+msgstr ""
+
+#: src/localrepowindow.cpp:808
+msgid "正在克隆 %1 …"
+msgstr ""
+
+#: src/localrepowindow.cpp:814
+msgid "克隆失败"
+msgstr ""
+
+#: src/localrepowindow.cpp:817
+msgid "克隆完成"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:76
+msgid "解决冲突 — %1"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:90
+msgid "冲突文件"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:100
+msgid "正在扫描…"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:113
+msgid "保存当前文件并暂存"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:117 src/mergeconflictwindow.cpp:148
+msgid "当前文件全部用我方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:121 src/mergeconflictwindow.cpp:152
+msgid "当前文件全部用对方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:125
+msgid "标记为已解决（保留工作区）"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:143
+msgid "重新扫描"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:156
+msgid "保存并暂存当前文件"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:189
+msgid "读不到这个文件（可能被删除了，属于「删除/修改」冲突）"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:214
+msgid "正在扫描未合并文件…"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:220
+msgid "扫描失败：%1"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:232
+msgid "没有未解决的冲突。"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:233
+msgid "干净"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:237
+msgid "%1 个文件有冲突"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:238
+msgid "%1 个文件待解决"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:256
+msgid "第 %1 块 · 第 %2–%3 行"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:260
+msgid "我方（%1）"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:261
+msgid "对方（%1）"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:265
+msgid "（这块有共同祖先，共 %1 行，未显示）"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:287
+msgid "用我方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:288
+msgid "用对方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:289
+msgid "两边都要"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:290
+msgid "稍后决定"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:328
+msgid ""
+"这个文件没有冲突标记：属于「删除/修改」或「两边都新增」这类冲突，只能整文件取"
+"舍。\n"
+"\n"
+"用下面的按钮选一边，或者先手工编辑这个文件，然后点「标记为已解决」。"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:336
+msgid "整文件用我方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:340
+msgid "整文件用对方"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:371
+msgid "%1 — 没有冲突标记，需要整文件取舍"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:381
+msgid "%1 — %2 块冲突，已决定 %3 块"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:417
+msgid ""
+"这个文件没有冲突标记，请用「整文件用我方/对方」或「标记为已解决（保留工作"
+"区）」。"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:419
+msgid "无法按块保存"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:432
+msgid ""
+"还有 %1 块没有决定。\n"
+"\n"
+"这些块会原样保留冲突标记（<<<<<<<），文件不会被 git 标记为已解决。要继续吗？"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:435
+msgid "还有未决的块"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:436
+msgid "继续保存"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:447
+msgid "写不进 %1"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:452
+msgid "写入失败"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:458
+msgid "已保存，但还有未决的块"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:465
+msgid "标记为已解决失败"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:468
+msgid "已保存并标记为已解决"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:481 src/mergeconflictwindow.cpp:504
+msgid "标记失败"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:484
+msgid "已标记为已解决"
+msgstr ""
+
+#: src/mergeconflictwindow.cpp:498
+msgid "取整文件失败"
+msgstr ""
+
+#: src/historywindow.cpp:52 src/githubcommitswindow.cpp:49
+msgid "提交历史 — %1"
+msgstr ""
+
+#: src/historywindow.cpp:68
+msgid "图"
+msgstr ""
+
+#: src/historywindow.cpp:68 src/githubcommitswindow.cpp:75
+msgid "哈希"
+msgstr ""
+
+#: src/historywindow.cpp:68 src/githubcommitswindow.cpp:75
+#: src/repoworkspace.cpp:371
+msgid "标题"
+msgstr ""
+
+#: src/historywindow.cpp:68 src/githubcommitswindow.cpp:75
+#: src/repoworkspace.cpp:371
+msgid "作者"
+msgstr ""
+
+#: src/historywindow.cpp:68 src/githubcommitswindow.cpp:75
+msgid "日期"
+msgstr ""
+
+#: src/historywindow.cpp:68
+msgid "引用"
+msgstr ""
+
+#: src/historywindow.cpp:95 src/githubcommitswindow.cpp:118
+msgid "复制哈希"
+msgstr ""
+
+#: src/historywindow.cpp:100
+msgid "复制提交标题"
+msgstr ""
+
+#: src/historywindow.cpp:104
+msgid "在文件管理器打开仓库"
+msgstr ""
+
+#: src/historywindow.cpp:140
+msgid "已复制提交标题"
+msgstr ""
+
+#: src/historywindow.cpp:152
+msgid "正在读取提交历史…"
+msgstr ""
+
+#: src/historywindow.cpp:154
+msgid "选一个提交看它的改动。"
+msgstr ""
+
+#: src/historywindow.cpp:209 src/githubcommitswindow.cpp:179
+msgid "%1 个提交"
+msgstr ""
+
+#: src/historywindow.cpp:227
+msgid "%1 · %2 · %3"
+msgstr ""
+
+#: src/historywindow.cpp:233
+msgid "这个提交没有可显示的改动（可能是空提交或合并提交）。"
+msgstr ""
+
+#: src/historywindow.cpp:246
+msgid "已复制 %1"
+msgstr ""
+
+#: src/repoeditdialog.cpp:27
+msgctxt "@title:window"
+msgid "编辑仓库设置 — %1"
+msgstr ""
+
+#: src/repoeditdialog.cpp:35
+msgid "仓库描述"
+msgstr ""
+
+#: src/repoeditdialog.cpp:37 src/settingswindow.cpp:58
+msgid "描述："
+msgstr ""
+
+#: src/repoeditdialog.cpp:40
+msgid "https://example.org"
+msgstr ""
+
+#: src/repoeditdialog.cpp:41 src/settingswindow.cpp:61
+msgid "主页："
+msgstr ""
+
+#: src/repoeditdialog.cpp:44
+msgid "用逗号分隔，例如 c++, lidar, cmake"
+msgstr ""
+
+#: src/repoeditdialog.cpp:45 src/settingswindow.cpp:65
+msgid "话题："
+msgstr ""
+
+#: src/repoeditdialog.cpp:48 src/fileeditdialog.cpp:81
+msgid "main"
+msgstr ""
+
+#: src/repoeditdialog.cpp:49 src/settingswindow.cpp:68
+msgid "默认分支："
+msgstr ""
+
+#: src/repoeditdialog.cpp:51 src/settingswindow.cpp:74
+msgid "私有仓库"
+msgstr ""
+
+#: src/repoeditdialog.cpp:54 src/settingswindow.cpp:75
+msgid "启用 Issues"
+msgstr ""
+
+#: src/repoeditdialog.cpp:57 src/settingswindow.cpp:76
+msgid "启用 Wiki"
+msgstr ""
+
+#: src/repoeditdialog.cpp:63
+msgid "保存修改"
+msgstr ""
+
+#: src/repoeditdialog.cpp:86
+msgid "仓库信息为空"
+msgstr ""
+
+#: src/repoeditdialog.cpp:87
+msgid "读取失败"
+msgstr ""
+
+#: src/repoeditdialog.cpp:126 src/repoeditdialog.cpp:127
+#: src/repoeditdialog.cpp:134 src/repoeditdialog.cpp:135
+#: src/repoeditdialog.cpp:188 src/repoeditdialog.cpp:189
+#: src/settingswindow.cpp:173 src/settingswindow.cpp:174
+msgid "（空）"
+msgstr ""
+
+#: src/repoeditdialog.cpp:126 src/settingswindow.cpp:173
+msgid "描述：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:134 src/settingswindow.cpp:180
+msgid "主页：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:142 src/settingswindow.cpp:202
+msgid "默认分支：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:149 src/repoeditdialog.cpp:150
+#: src/settingswindow.cpp:209 src/settingswindow.cpp:210
+msgid "是"
+msgstr ""
+
+#: src/repoeditdialog.cpp:149 src/repoeditdialog.cpp:150
+#: src/settingswindow.cpp:209 src/settingswindow.cpp:210
+msgid "否"
+msgstr ""
+
+#: src/repoeditdialog.cpp:148
+msgid "私有仓库：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:156 src/repoeditdialog.cpp:157
+#: src/repoeditdialog.cpp:163 src/repoeditdialog.cpp:164
+#: src/settingswindow.cpp:215 src/settingswindow.cpp:216
+#: src/settingswindow.cpp:221 src/settingswindow.cpp:222
+msgid "开"
+msgstr ""
+
+#: src/repoeditdialog.cpp:156 src/repoeditdialog.cpp:157
+#: src/repoeditdialog.cpp:163 src/repoeditdialog.cpp:164
+#: src/settingswindow.cpp:215 src/settingswindow.cpp:216
+#: src/settingswindow.cpp:221 src/settingswindow.cpp:222
+msgid "关"
+msgstr ""
+
+#: src/repoeditdialog.cpp:155 src/settingswindow.cpp:214
+msgid "Issues：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:162 src/settingswindow.cpp:220
+msgid "Wiki：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:178
+msgid "没有改动任何字段。"
+msgstr ""
+
+#: src/repoeditdialog.cpp:182
+msgid "即将修改远端仓库 <b>%1</b>，以下字段会被写入："
+msgstr ""
+
+#: src/repoeditdialog.cpp:187 src/settingswindow.cpp:196
+msgid "话题：%1 → %2"
+msgstr ""
+
+#: src/repoeditdialog.cpp:194
+msgid "<p><b>注意：这会改变仓库的公开/私有状态，请确认你确实要这么做。</b></p>"
+msgstr ""
+
+#: src/repoeditdialog.cpp:197
+msgid "确认修改仓库"
+msgstr ""
+
+#: src/repoeditdialog.cpp:198
+msgid "确认保存"
+msgstr ""
+
+#: src/repoeditdialog.cpp:208
+msgid "仓库设置已保存。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:47
+msgctxt "@title:window"
+msgid "编辑文件 — %1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:75
+msgid "docs/说明.md"
+msgstr ""
+
+#: src/fileeditdialog.cpp:78
+msgid "文件路径："
+msgstr ""
+
+#: src/fileeditdialog.cpp:85
+msgid "分支："
+msgstr ""
+
+#: src/fileeditdialog.cpp:90
+msgid "语法："
+msgstr ""
+
+#: src/fileeditdialog.cpp:92 src/fileeditdialog.cpp:285
+msgid "填写路径后点「加载文件」"
+msgstr ""
+
+#: src/fileeditdialog.cpp:101
+msgid "加载文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:120
+msgid "提交信息："
+msgstr ""
+
+#: src/fileeditdialog.cpp:122
+msgid "第一行是标题，第二行起是正文"
+msgstr ""
+
+#: src/fileeditdialog.cpp:126 src/fileeditdialog.cpp:175
+msgid "提交到 GitHub"
+msgstr ""
+
+#: src/fileeditdialog.cpp:135
+msgid "（自动检测）"
+msgstr ""
+
+#: src/fileeditdialog.cpp:150
+msgid "重新加载文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:155
+msgid "新建标签页"
+msgstr ""
+
+#: src/fileeditdialog.cpp:165
+msgid "分屏对比"
+msgstr ""
+
+#: src/fileeditdialog.cpp:170
+msgid "上传本地文件…"
+msgstr ""
+
+#: src/fileeditdialog.cpp:227
+msgid "未命名"
+msgstr ""
+
+#: src/fileeditdialog.cpp:287
+msgid "%1 · 已加载"
+msgstr ""
+
+#: src/fileeditdialog.cpp:289
+msgid "%1 · 未加载"
+msgstr ""
+
+#: src/fileeditdialog.cpp:321
+msgid "语法高亮：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:359 src/fileeditdialog.cpp:439
+msgid "请先填写文件路径。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:363
+msgid "路径不要以 / 开头，例如 docs/说明.md。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:390
+msgid "新文件：%1（还不存在，提交时会创建）"
+msgstr ""
+
+#: src/fileeditdialog.cpp:393
+msgid "新文件：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:396
+msgid "加载失败"
+msgstr ""
+
+#: src/fileeditdialog.cpp:400
+msgid "接口返回的不是文件对象"
+msgstr ""
+
+#: src/fileeditdialog.cpp:407
+msgid "这个文件是 %1 编码，暂不支持编辑。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:422
+msgid "%1 · %2 字节 · sha %3"
+msgstr ""
+
+#: src/fileeditdialog.cpp:425
+msgid "已加载 %1（%2 字节）"
+msgstr ""
+
+#: src/fileeditdialog.cpp:443
+msgid ""
+"文件还没加载过。请先点「加载文件」获取 sha，确认是新文件后才能直接提交。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:448
+msgid "请填写提交信息，GitHub 要求每次提交都有说明。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:453
+msgid "新建文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:453
+msgid "修改文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:455
+msgid "即将向远端仓库提交："
+msgstr ""
+
+#: src/fileeditdialog.cpp:456
+msgid "操作：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:457
+msgid "仓库：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:458
+msgid "路径：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:459
+msgid "（默认分支）"
+msgstr ""
+
+#: src/fileeditdialog.cpp:459
+msgid "分支：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:460
+msgid "提交信息：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:462
+msgid "确认提交文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:463
+msgid "确认提交"
+msgstr ""
+
+#: src/fileeditdialog.cpp:488
+msgid "文件已提交到 GitHub"
+msgstr ""
+
+#: src/fileeditdialog.cpp:498
+msgid "上传文件需要访问令牌。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:502
+msgid "选择要上传的文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:508
+msgid "无法读取文件：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:522
+msgid "请先在底部填写提交信息。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:529
+msgid "默认分支"
+msgstr ""
+
+#: src/fileeditdialog.cpp:527
+msgid ""
+"即将上传 <b>%1</b>（%2 字节）到 <b>%3/%4</b>，分支 %5。\n"
+"\n"
+"这会真实改动远端仓库。"
+msgstr ""
+
+#: src/fileeditdialog.cpp:530
+msgid "确认上传文件"
+msgstr ""
+
+#: src/fileeditdialog.cpp:530
+msgid "上传"
+msgstr ""
+
+#: src/fileeditdialog.cpp:556
+msgid "文件已上传：%1"
+msgstr ""
+
+#: src/fileeditdialog.cpp:558
+msgid "上传失败"
+msgstr ""
+
+#: src/fileeditdialog.cpp:575
+msgid "已关闭分屏"
+msgstr ""
+
+#: src/fileeditdialog.cpp:583
+msgid "已开启分屏对比"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:66
+msgid "过滤提交标题或作者…"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:123
+msgid "在浏览器打开此提交"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:152
+msgid "选中左侧提交即可查看改动。"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:157 src/codebrowserwindow.cpp:274
+#: src/discussionwindow.cpp:132 src/discussionwindow.cpp:159
+#: src/releasewindow.cpp:170
+msgid "加载失败：%1"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:196
+msgid "正在加载 %1 的改动…"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:202
+msgid "改动加载失败：%1"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:207
+msgid "这个提交没有可显示的文本改动。"
+msgstr ""
+
+#: src/githubcommitswindow.cpp:228
+msgid "已复制完整哈希：%1"
+msgstr ""
+
+#: src/commentcomposedialog.cpp:19
+msgctxt "@title:window"
+msgid "写评论"
+msgstr ""
+
+#: src/commentcomposedialog.cpp:30
+msgid "支持 Markdown。第一行可作为摘要。"
+msgstr ""
+
+#: src/commentcomposedialog.cpp:35
+msgid "写下你的评论…"
+msgstr ""
+
+#: src/commentcomposedialog.cpp:42
+msgid "发表评论"
+msgstr ""
+
+#: src/commentcomposedialog.cpp:60
+msgid "%1 字"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:74
+msgid "代码浏览 — %1"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:91
+msgid "仓库根目录"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:111 src/codebrowserwindow.cpp:155
+msgid "选择左侧文件查看内容"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:140
+msgid "复制当前路径"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:144 src/discussionwindow.cpp:214
+msgid "在浏览器打开"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:222
+msgid "%1 个条目"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:260
+msgid "写入编辑器失败"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:269
+msgid "加载中：%1"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:286
+msgid "写入编辑器失败：%1"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:293
+msgid "%1 · %2 字节 · 语法：%3"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:296
+msgid "%1 · %2 字节"
+msgstr ""
+
+#: src/codebrowserwindow.cpp:305
+msgid "已复制路径：%1"
+msgstr ""
+
+#: src/welcomewindow.cpp:38
+msgctxt "@title:window"
+msgid "欢迎使用 Kithub"
+msgstr ""
+
+#: src/welcomewindow.cpp:64
+msgid "<h1>Kithub</h1>"
+msgstr ""
+
+#: src/welcomewindow.cpp:68
+msgid "原生 KDE GitHub 客户端<br>在线协作 + 本地 Git"
+msgstr ""
+
+#: src/welcomewindow.cpp:85
+msgid "打开本地仓库…"
+msgstr ""
+
+#: src/welcomewindow.cpp:101
+msgid "<b>登录状态</b>"
+msgstr ""
+
+#: src/welcomewindow.cpp:104
+msgid "<b>最近的仓库</b>"
+msgstr ""
+
+#: src/welcomewindow.cpp:137
+msgid "还没有打开过仓库。用左侧「打开仓库…」开始。"
+msgstr ""
+
+#: src/welcomewindow.cpp:145
+msgid "打开 %1"
+msgstr ""
+
+#: src/welcomewindow.cpp:152
+msgid "<b>登录状态</b>：已配置令牌"
+msgstr ""
+
+#: src/welcomewindow.cpp:153
+msgid "带令牌可用 5000 次/小时配额。点「我的主页」查看你的资料与贡献。"
+msgstr ""
+
+#: src/welcomewindow.cpp:161
+msgid "<b>登录状态</b>：%1"
+msgstr ""
+
+#: src/welcomewindow.cpp:165
+msgid "<b>登录状态</b>：未登录（匿名 60 次/小时）"
+msgstr ""
+
+#: src/welcomewindow.cpp:166
+msgid "未登录也能看公开仓库；配置令牌后可看私有仓库、通知与写操作。"
+msgstr ""
+
+#: src/welcomewindow.cpp:182
+msgid "仓库名（格式 owner/repo）："
+msgstr ""
+
+#: src/welcomewindow.cpp:197
+msgid "粘贴 GitHub 访问令牌："
+msgstr ""
+
+#: src/profilewindow.cpp:39
+msgctxt "@title:window"
+msgid "我的主页"
+msgstr ""
+
+#: src/profilewindow.cpp:72
+msgid ""
+"<b>最近活动</b><br><small>按天聚合 PushEvent（最近 300 条公开事件，非官方贡献"
+"图）</small>"
+msgstr ""
+
+#: src/profilewindow.cpp:95 src/searchwindow.cpp:112
+msgid "星标"
+msgstr ""
+
+#: src/profilewindow.cpp:95 src/searchwindow.cpp:112
+msgid "语言"
+msgstr ""
+
+#: src/profilewindow.cpp:121
+msgid "*加载中…*"
+msgstr ""
+
+#: src/profilewindow.cpp:124
+msgid "正在读取个人信息…"
+msgstr ""
+
+#: src/profilewindow.cpp:128 src/settingswindow.cpp:139
+msgid "读取失败：%1"
+msgstr ""
+
+#: src/profilewindow.cpp:149
+msgid "公开仓库 <b>%1</b> · 关注者 <b>%2</b> · 正在关注 <b>%3</b>"
+msgstr ""
+
+#: src/profilewindow.cpp:152
+msgid "位置：%1"
+msgstr ""
+
+#: src/profilewindow.cpp:155
+msgid "主页：%1"
+msgstr ""
+
+#: src/profilewindow.cpp:188
+msgid "*%1 没有个人 README。*"
+msgstr ""
+
+#: src/profilewindow.cpp:209
+msgid "已加载 %1 的资料"
+msgstr ""
+
+#: src/discussionwindow.cpp:38
+msgid "讨论 — %1"
+msgstr ""
+
+#: src/discussionwindow.cpp:55 src/discussionwindow.cpp:111
+msgid "全部分类"
+msgstr ""
+
+#: src/discussionwindow.cpp:67 src/discussionwindow.cpp:98
+msgid "发起讨论…"
+msgstr ""
+
+#: src/discussionwindow.cpp:76
+msgid "选择左侧讨论查看详情"
+msgstr ""
+
+#: src/discussionwindow.cpp:108
+msgid "*选择左侧讨论查看详情*"
+msgstr ""
+
+#: src/discussionwindow.cpp:145 src/discussionwindow.cpp:171
+msgid "%1 个讨论"
+msgstr ""
+
+#: src/discussionwindow.cpp:184
+msgid "*详情加载失败：%1*"
+msgstr ""
+
+#: src/discussionwindow.cpp:196
+msgid ""
+"**%1** · 分类：%2 · %3 条评论\n"
+"\n"
+msgstr ""
+
+#: src/discussionwindow.cpp:197
+msgid "*无正文*"
+msgstr ""
+
+#: src/discussionwindow.cpp:225
+msgid "发起讨论需要访问令牌。"
+msgstr ""
+
+#: src/discussionwindow.cpp:228 src/discussionwindow.cpp:230
+msgid "发起讨论"
+msgstr ""
+
+#: src/discussionwindow.cpp:228
+msgid "标题："
+msgstr ""
+
+#: src/discussionwindow.cpp:230
+msgid "正文："
+msgstr ""
+
+#: src/discussionwindow.cpp:234
+msgid "即将在 <b>%1</b> 发起讨论「%2」。这会真实改动远端仓库。"
+msgstr ""
+
+#: src/discussionwindow.cpp:236
+msgid "确认发起讨论"
+msgstr ""
+
+#: src/discussionwindow.cpp:236
+msgid "发起"
+msgstr ""
+
+#: src/discussionwindow.cpp:256
+msgid "讨论已发起"
+msgstr ""
+
+#: src/discussionwindow.cpp:259
+msgid "发起失败"
+msgstr ""
+
+#: src/settingswindow.cpp:37
+msgid "设置 — %1"
+msgstr ""
+
+#: src/settingswindow.cpp:53
+msgid "仓库信息"
+msgstr ""
+
+#: src/settingswindow.cpp:64
+msgid "用逗号分隔，例如 kde, cpp, github"
+msgstr ""
+
+#: src/settingswindow.cpp:72
+msgid "功能开关"
+msgstr ""
+
+#: src/settingswindow.cpp:83
+msgid "保存仓库设置"
+msgstr ""
+
+#: src/settingswindow.cpp:91
+msgid "仓库设置"
+msgstr ""
+
+#: src/settingswindow.cpp:96
+msgid "应用偏好"
+msgstr ""
+
+#: src/settingswindow.cpp:99
+msgid "显示系统通知（新通知与写操作结果）"
+msgstr ""
+
+#: src/settingswindow.cpp:108
+msgid "最近仓库"
+msgstr ""
+
+#: src/settingswindow.cpp:110
+msgid "欢迎页显示的最近仓库列表保存在本地配置文件中。"
+msgstr ""
+
+#: src/settingswindow.cpp:112
+msgid "清空最近仓库列表"
+msgstr ""
+
+#: src/settingswindow.cpp:117
+msgid "应用设置"
+msgstr ""
+
+#: src/settingswindow.cpp:133
+msgid "读取仓库设置…"
+msgstr ""
+
+#: src/settingswindow.cpp:155
+msgid "已读取 %1 的设置。只提交改动过的字段。"
+msgstr ""
+
+#: src/settingswindow.cpp:162
+msgid "修改仓库设置需要访问令牌。"
+msgstr ""
+
+#: src/settingswindow.cpp:208
+msgid "私有：%1 → %2"
+msgstr ""
+
+#: src/settingswindow.cpp:226
+msgid "没有改动，无需提交。"
+msgstr ""
+
+#: src/settingswindow.cpp:230
+msgid "即将修改 <b>%1</b> 的设置，这会真实改动远端仓库：<ul>"
+msgstr ""
+
+#: src/settingswindow.cpp:235
+msgid "确认修改仓库设置"
+msgstr ""
+
+#: src/settingswindow.cpp:236
+msgid "确认修改"
+msgstr ""
+
+#: src/settingswindow.cpp:245
+msgid "设置已保存。"
+msgstr ""
+
+#: src/settingswindow.cpp:246
+msgid "设置已保存"
+msgstr ""
+
+#: src/settingswindow.cpp:255
+msgid "确定清空最近仓库列表吗？这只是本地记录。"
+msgstr ""
+
+#: src/settingswindow.cpp:256
+msgid "清空最近仓库"
+msgstr ""
+
+#: src/settingswindow.cpp:256
+msgid "清空"
+msgstr ""
+
+#: src/settingswindow.cpp:262
+msgid "最近仓库列表已清空"
+msgstr ""
+
+#: src/searchwindow.cpp:36
+msgctxt "@title:window"
+msgid "搜索仓库"
+msgstr ""
+
+#: src/searchwindow.cpp:53
+msgid "例如：kde client、lidar点云、markdown 编辑器"
+msgstr ""
+
+#: src/searchwindow.cpp:56
+msgid "关键词："
+msgstr ""
+
+#: src/searchwindow.cpp:64
+msgid "所有语言"
+msgstr ""
+
+#: src/searchwindow.cpp:72
+msgid "语言："
+msgstr ""
+
+#: src/searchwindow.cpp:76
+msgid "不限 star"
+msgstr ""
+
+#: src/searchwindow.cpp:77
+msgid "≥ 10"
+msgstr ""
+
+#: src/searchwindow.cpp:78
+msgid "≥ 100"
+msgstr ""
+
+#: src/searchwindow.cpp:79
+msgid "≥ 1000"
+msgstr ""
+
+#: src/searchwindow.cpp:80
+msgid "热度："
+msgstr ""
+
+#: src/searchwindow.cpp:84
+msgid "最佳匹配"
+msgstr ""
+
+#: src/searchwindow.cpp:85
+msgid "最多星标"
+msgstr ""
+
+#: src/searchwindow.cpp:86
+msgid "最近更新"
+msgstr ""
+
+#: src/searchwindow.cpp:87
+msgid "排序："
+msgstr ""
+
+#: src/searchwindow.cpp:91
+msgid "topic:kde 之类"
+msgstr ""
+
+#: src/searchwindow.cpp:92
+msgid "主题："
+msgstr ""
+
+#: src/searchwindow.cpp:102 src/searchwindow.cpp:127
+msgid "搜索"
+msgstr ""
+
+#: src/searchwindow.cpp:112 src/repoworkspace.cpp:371
+msgid "更新"
+msgstr ""
+
+#: src/searchwindow.cpp:112
+msgid "描述"
+msgstr ""
+
+#: src/searchwindow.cpp:138
+msgid "请输入关键词。"
+msgstr ""
+
+#: src/searchwindow.cpp:162
+msgid "搜索中…"
+msgstr ""
+
+#: src/searchwindow.cpp:168
+msgid "搜索失败：%1"
+msgstr ""
+
+#: src/searchwindow.cpp:169
+msgid "搜索失败"
+msgstr ""
+
+#: src/searchwindow.cpp:184
+msgid "共 %1 个结果，显示 %2 个"
+msgstr ""
+
+#: src/searchwindow.cpp:185
+msgid "搜索完成：%1 个结果"
+msgstr ""
+
+#: src/repoworkspace.cpp:55
+msgid "正在获取仓库列表…"
+msgstr ""
+
+#: src/repoworkspace.cpp:81
+msgid "（无描述）"
+msgstr ""
+
+#: src/repoworkspace.cpp:86
+msgid "私有"
+msgstr ""
+
+#: src/repoworkspace.cpp:99
+msgid "共 %1 个仓库"
+msgstr ""
+
+#: src/repoworkspace.cpp:119
+msgid "正在加载 %1 …"
+msgstr ""
+
+#: src/repoworkspace.cpp:146
+msgid "*仓库信息加载失败：%1*"
+msgstr ""
+
+#: src/repoworkspace.cpp:164
+msgid "无语言"
+msgstr ""
+
+#: src/repoworkspace.cpp:163
+msgid ""
+"★ %1 · Fork %2 · 未关闭 %3 · `%4` · 默认分支 `%5`\n"
+"\n"
+msgstr ""
+
+#: src/repoworkspace.cpp:166
+msgid ""
+"[在浏览器里打开 %1](%2)\n"
+"\n"
+msgstr ""
+
+#: src/repoworkspace.cpp:171
+msgid "*这个仓库没有 README*"
+msgstr ""
+
+#: src/repoworkspace.cpp:193
+msgid "Issues（%1）"
+msgstr ""
+
+#: src/repoworkspace.cpp:207
+msgid "拉取请求（%1）"
+msgstr ""
+
+#: src/repoworkspace.cpp:225
+msgid "通知（%1）"
+msgstr ""
+
+#: src/repoworkspace.cpp:281
+msgid "%1（草稿）"
+msgstr ""
+
+#: src/repoworkspace.cpp:308
+msgid "就绪"
+msgstr ""
+
+#: src/repoworkspace.cpp:336
+msgid "过滤仓库…"
+msgstr ""
+
+#: src/repoworkspace.cpp:371
+msgid "编号"
+msgstr ""
+
+#: src/releasewindow.cpp:69
+msgid "Release / 下载 — %1"
+msgstr ""
+
+#: src/releasewindow.cpp:105
+msgid "选择一个 Release 查看可下载文件"
+msgstr ""
+
+#: src/releasewindow.cpp:113
+msgid "大小"
+msgstr ""
+
+#: src/releasewindow.cpp:113
+msgid "下载数"
+msgstr ""
+
+#: src/releasewindow.cpp:113
+msgid "类型"
+msgstr ""
+
+#: src/releasewindow.cpp:119
+msgid "下载选中文件…"
+msgstr ""
+
+#: src/releasewindow.cpp:139
+msgid "下载文件…"
+msgstr ""
+
+#: src/releasewindow.cpp:144
+msgid "在浏览器下载"
+msgstr ""
+
+#: src/releasewindow.cpp:148
+msgid "在浏览器打开 Release"
+msgstr ""
+
+#: src/releasewindow.cpp:164
+msgid "*选择左侧 Release 查看发布说明*"
+msgstr ""
+
+#: src/releasewindow.cpp:180
+msgid "（无标题）"
+msgstr ""
+
+#: src/releasewindow.cpp:190
+msgid "%1 · %2"
+msgstr ""
+
+#: src/releasewindow.cpp:193
+msgid "%1 个 Release"
+msgstr ""
+
+#: src/releasewindow.cpp:222
+msgid ""
+"**%1** · 发布于 %2\n"
+"\n"
+msgstr ""
+
+#: src/releasewindow.cpp:224
+msgid "*没有发布说明。*"
+msgstr ""
+
+#: src/releasewindow.cpp:226
+msgid "在浏览器查看"
+msgstr ""
+
+#: src/releasewindow.cpp:241
+msgid "%1 · %2 个可下载文件"
+msgstr ""
+
+#: src/releasewindow.cpp:251
+msgid "请先选一个文件。"
+msgstr ""
+
+#: src/releasewindow.cpp:256
+msgid "这个文件没有下载地址。"
+msgstr ""
+
+#: src/releasewindow.cpp:261
+msgid "保存到"
+msgstr ""
+
+#: src/releasewindow.cpp:268
+msgid "正在下载 %1 …"
+msgstr ""
+
+#: src/releasewindow.cpp:272
+msgid "下载失败"
+msgstr ""
+
+#: src/releasewindow.cpp:277
+msgid "写入文件失败：%1"
+msgstr ""
+
+#: src/releasewindow.cpp:280
+msgid "已保存：%1（%2）"
+msgstr ""
+
+#: src/notificationhelper.cpp:33
+msgid "你有 1 条新通知"
+msgid_plural "你有 %1 条新通知"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/notificationhelper.cpp:45
+msgid "%1 已成功提交"
+msgstr ""
+
+#: src/notificationhelper.cpp:57
+msgid "%1 失败：%2"
+msgstr ""
+
+#: src/oauthflow.cpp:28
+msgid ""
+"没有配置 OAuth client_id。\n"
+"\n"
+"请到 GitHub → Settings → Developer settings → OAuth Apps 注册一个应用，\n"
+"然后把 client_id 填到设置里，或设环境变量 KITHUB_CLIENT_ID。"
+msgstr ""
+
+#: src/oauthflow.cpp:40
+msgid "设备码请求失败"
+msgstr ""
+
+#: src/oauthflow.cpp:50
+msgid "设备码响应缺少必要字段"
+msgstr ""
+
+#: src/oauthflow.cpp:62
+msgid "授权超时，请重新尝试"
+msgstr ""
+
+#: src/oauthflow.cpp:87
+msgid "设备码已过期，请重新发起授权"
+msgstr ""
+
+#: src/oauthflow.cpp:91
+msgid "你在浏览器里拒绝了授权"
+msgstr ""
+
+#: src/oauthflow.cpp:100
+msgid "授权成功但没拿到 token"
+msgstr ""
+
+#: src/githubclient.cpp:116
+msgid "访问令牌无效或已被撤销（401）"
+msgstr ""
+
+#: src/githubclient.cpp:127
+msgid "触发 API 速率限制，请稍后再试"
+msgstr ""
+
+#: src/githubclient.cpp:129
+msgid "请求失败（%1）：%2"
+msgstr ""
+
+#: src/githubclient.cpp:190
+msgid "下载失败（%1）：%2"
+msgstr ""
+
+#: src/githubclient.cpp:223
+msgid "接口返回的不是列表，可能用错了 path"
+msgstr ""

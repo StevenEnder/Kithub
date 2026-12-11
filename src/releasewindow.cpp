@@ -31,6 +31,7 @@
 #include <QTextBrowser>
 #include <QTreeWidget>
 #include <QUrl>
+#include <QPointer>
 #include <QVBoxLayout>
 
 namespace
@@ -164,8 +165,10 @@ void ReleaseWindow::reload()
     m_detail->setMarkdown(i18n("*选择左侧 Release 查看发布说明*"));
     m_summary->setText(i18n("加载中…"));
 
+    QPointer<ReleaseWindow> guard(this);
     m_client->getAll(QStringLiteral("/repos/%1/releases").arg(m_repo), 2,
-                     [this](const QJsonArray &items, const QString &error) {
+                     [this, guard](const QJsonArray &items, const QString &error) {
+                         if (!guard) return;
                          if (!error.isEmpty()) {
                              m_summary->setText(i18n("加载失败：%1", error));
                              return;
@@ -266,7 +269,9 @@ void ReleaseWindow::downloadAsset()
 
     setBusy(true);
     statusBar()->showMessage(i18n("正在下载 %1 …", fileName));
-    m_client->download(url, [this, target, fileName](const QByteArray &data, const QString &error) {
+    QPointer<ReleaseWindow> guard(this);
+    m_client->download(url, [this, guard, target, fileName](const QByteArray &data, const QString &error) {
+        if (!guard) return;
         setBusy(false);
         if (!error.isEmpty()) {
             KMessageBox::error(this, error, i18n("下载失败"));

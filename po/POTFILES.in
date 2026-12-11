@@ -16,6 +16,12 @@ src/githubcommitswindow.cpp
 src/commentthread.cpp
 src/commentcomposedialog.cpp
 src/codebrowserwindow.cpp
+src/welcomewindow.cpp
+src/profilewindow.cpp
+src/discussionwindow.cpp
+src/settingswindow.cpp
+src/searchwindow.cpp
+src/repoworkspace.cpp
 src/releasewindow.cpp
 src/notificationhelper.cpp
 src/oauthflow.cpp
@@ -29,4 +35,9 @@ src/historyui.rc
 src/githubcommitsui.rc
 src/fileeditui.rc
 src/codebrowserui.rc
+src/welcomeui.rc
+src/profileui.rc
+src/discussionui.rc
+src/settingsui.rc
+src/searchui.rc
 src/releaseui.rc

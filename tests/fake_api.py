@@ -398,6 +398,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
+        if os.environ.get("KITHUB_FAKE_LOG"):
+            with open(os.environ["KITHUB_FAKE_LOG"], "a") as f:
+                f.write("GET " + path + "\n")
         if path == "/user/repos":
             self._send(repo_list())
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/commits/[0-9a-f]{7,40}", path):
@@ -440,7 +443,78 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/notifications":
             self._send(NOTIFICATIONS)
         elif path == "/user":
-            self._send({"login": "steven"})
+            self._send({
+                "login": "StevenEnder", "name": "Steven Ender",
+                "bio": "Linux Enthusiast | KDE Plasma Contributor",
+                "public_repos": 2, "followers": 12, "following": 3,
+                "html_url": "https://github.com/StevenEnder",
+                "avatar_url": "http://127.0.0.1:8765/avatar.png",
+                "location": "Harbin, China", "blog": "",
+            })
+        elif re.fullmatch(r"/users/[^/]+/repos", path):
+            self._send([
+                {"full_name": "StevenEnder/Kithub", "name": "Kithub",
+                 "stargazers_count": 12, "language": "C++"},
+                {"full_name": "StevenEnder/StevenEnder", "name": "StevenEnder",
+                 "stargazers_count": 3, "language": "Markdown"},
+            ])
+        elif path == "/avatar.png":
+            # 1x1 PNG，避免头像下载失败
+            import base64 as _b64
+            data = _b64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+            self.send_response(200)
+            self.send_header("Content-Type", "image/png")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        elif path.endswith("/events/public"):
+            import datetime
+            today = datetime.date.today()
+            events = []
+            for i in range(12):
+                day = today - datetime.timedelta(days=i*2)
+                for j in range(i % 3 + 1):
+                    events.append({"type": "PushEvent", "created_at": day.isoformat() + "T10:00:00Z"})
+            events.append({"type": "WatchEvent", "created_at": today.isoformat() + "T09:00:00Z"})
+            self._send(events)
+        elif path.endswith("/discussions/categories"):
+            self._send([
+                {"id": "CAT_1", "name": "Announcements", "emoji": ":mega:"},
+                {"id": "CAT_2", "name": "Q&A", "emoji": ":question:"},
+                {"id": "CAT_3", "name": "Ideas", "emoji": ":bulb:"},
+            ])
+        elif path.endswith("/discussions"):
+            self._send([
+                {"number": 7, "title": "欢迎来到讨论区", "category": {"name": "Announcements"},
+                 "html_url": "https://github.com/steven/lasernote/discussions/7"},
+                {"number": 8, "title": "如何贡献代码？", "category": {"name": "Q&A"},
+                 "html_url": "https://github.com/steven/lasernote/discussions/8"},
+            ])
+        elif "/discussions/" in path and path.endswith("/comments"):
+            self._send([
+                {"user": {"login": "steven"}, "body": "这是一个示例评论。"},
+            ])
+        elif "/discussions/" in path:
+            num = path.split("/")[-1]
+            self._send({"number": int(num) if num.isdigit() else 7,
+                        "title": "欢迎来到讨论区", "body": "这是示例讨论正文。",
+                        "user": {"login": "steven"}, "comments": 1,
+                        "category": {"name": "Announcements"}})
+        elif path.startswith("/search/repositories"):
+            self._send({
+                "total_count": 3,
+                "items": [
+                    {"full_name": "KDE/kate", "stargazers_count": 4200, "language": "C++",
+                     "pushed_at": "2026-12-01T00:00:00Z", "description": "KDE 的通用文本编辑器",
+                     "html_url": "https://github.com/KDE/kate"},
+                    {"full_name": "KDE/kdevelop", "stargazers_count": 2100, "language": "C++",
+                     "pushed_at": "2026-11-20T00:00:00Z", "description": "KDE 集成开发环境",
+                     "html_url": "https://github.com/KDE/kdevelop"},
+                    {"full_name": "example/lidar-tool", "stargazers_count": 45, "language": "Python",
+                     "pushed_at": "2026-12-05T00:00:00Z", "description": "点云处理小工具",
+                     "html_url": "https://github.com/example/lidar-tool"},
+                ],
+            })
         elif re.fullmatch(r"/repos/[^/]+/[^/]+/contents", path):
             # 根目录列表
             self._send([

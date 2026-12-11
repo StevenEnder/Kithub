@@ -34,6 +34,7 @@
 #include <QStatusBar>
 #include <QTabWidget>
 #include <QUrl>
+#include <QPointer>
 
 FileEditWindow::FileEditWindow(GitHubClient *client, const QString &repo,
                                const QString &initialPath, QWidget *parent)
@@ -374,8 +375,10 @@ void FileEditWindow::loadFile()
         ? QString()
         : QStringLiteral("?ref=") + QString::fromUtf8(QUrl::toPercentEncoding(m_branch));
 
+    QPointer<FileEditWindow> guard(this);
     m_client->get(QStringLiteral("/repos/%1/contents/%2%3").arg(m_repo, path, query),
-                  [this, tabIndex, path](const QJsonDocument &doc, const QString &error) {
+                  [this, guard, tabIndex, path](const QJsonDocument &doc, const QString &error) {
+                      if (!guard) return;
                       setBusy(false);
                       if (tabIndex < 0 || tabIndex >= m_tabStates.size()) {
                           return; // 标签在请求途中被关掉了
@@ -478,8 +481,10 @@ void FileEditWindow::saveFile()
         body.insert(QStringLiteral("branch"), m_branch);
     }
 
+    QPointer<FileEditWindow> guard(this);
     m_client->put(QStringLiteral("/repos/%1/contents/%2").arg(m_repo, path), body,
-                  [this, tabIndex](const QJsonDocument &, const QString &error) {
+                  [this, guard, tabIndex](const QJsonDocument &, const QString &error) {
+                      if (!guard) return;
                       setBusy(false);
                       if (error.isEmpty()) {
                           if (tabIndex >= 0 && tabIndex < m_tabStates.size()) {
@@ -540,8 +545,10 @@ void FileEditWindow::uploadLocalFile()
         body.insert(QStringLiteral("branch"), m_branch);
     }
 
+    QPointer<FileEditWindow> guard(this);
     m_client->get(QStringLiteral("/repos/%1/contents/%2").arg(m_repo, targetPath),
-                  [this, body, targetPath](const QJsonDocument &doc, const QString &) mutable {
+                  [this, guard, body, targetPath](const QJsonDocument &doc, const QString &) mutable {
+                      if (!guard) return;
                       if (doc.isObject()) {
                           const QString sha = doc.object().value(QStringLiteral("sha")).toString();
                           if (!sha.isEmpty()) {

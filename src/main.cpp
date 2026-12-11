@@ -16,6 +16,11 @@
 #include "localrepowindow.h"
 #include "mergeconflictwindow.h"
 #include "pullrequestwindow.h"
+#include "welcomewindow.h"
+#include "profilewindow.h"
+#include "discussionwindow.h"
+#include "settingswindow.h"
+#include "searchwindow.h"
 #include "releasewindow.h"
 #include "tokenstore.h"
 
@@ -100,6 +105,13 @@ int main(int argc, char *argv[])
     parser.addOption(QCommandLineOption(QStringLiteral("pr"),
                                         i18n("直接打开某个拉取请求，格式 owner/repo#123"),
                                         QStringLiteral("spec")));
+    parser.addOption(QCommandLineOption(QStringLiteral("welcome"), i18n("打开欢迎页")));
+    parser.addOption(QCommandLineOption(QStringLiteral("profile"), i18n("打开我的主页")));
+    parser.addOption(QCommandLineOption(QStringLiteral("search"), i18n("打开仓库搜索")));
+    parser.addOption(QCommandLineOption(QStringLiteral("discussions"),
+        i18n("打开讨论页，格式 owner/repo"), QStringLiteral("name")));
+    parser.addOption(QCommandLineOption(QStringLiteral("settings"),
+        i18n("打开设置页，格式 owner/repo"), QStringLiteral("name")));
     parser.addOption(QCommandLineOption(QStringLiteral("releases"),
                                         i18n("打开 GitHub Release 与下载窗口，格式 owner/repo"),
                                         QStringLiteral("name")));
@@ -222,6 +234,8 @@ int main(int argc, char *argv[])
             QTextStream(stderr) << "还没有打开过本地仓库，先运行 kithub --repo-dir <目录>\n";
         }
     }
+    const QString discussionsSpec = parser.value(QStringLiteral("discussions")).trimmed();
+    const QString settingsSpec = parser.value(QStringLiteral("settings")).trimmed();
     const QString releaseSpec = parser.value(QStringLiteral("releases")).trimmed();
     const QString browseSpec = parser.value(QStringLiteral("browse")).trimmed();
     const QString commitsSpec = parser.value(QStringLiteral("commits")).trimmed();
@@ -230,7 +244,33 @@ int main(int argc, char *argv[])
     const QString conflictsDir = parser.value(QStringLiteral("conflicts")).trimmed();
     const QString historyDir = parser.value(QStringLiteral("history")).trimmed();
 
-    if (!releaseSpec.isEmpty()) {
+    if (parser.isSet(QStringLiteral("welcome"))) {
+        auto *window = new WelcomeWindow(&client);
+        window->show();
+        shotTarget = window;
+    } else if (parser.isSet(QStringLiteral("profile"))) {
+        auto *window = new ProfileWindow(&client);
+        window->show();
+        shotTarget = window;
+    } else if (!discussionsSpec.isEmpty()) {
+        auto *window = new DiscussionWindow(&client, discussionsSpec);
+        window->show();
+        shotTarget = window;
+    } else if (!settingsSpec.isEmpty()) {
+        auto *window = new SettingsWindow(&client, settingsSpec);
+        window->show();
+        shotTarget = window;
+    } else if (parser.isSet(QStringLiteral("search"))) {
+        auto *window = new SearchWindow(&client);
+        window->show();
+        shotTarget = window;
+        const QString searchQuery = QString::fromLocal8Bit(qgetenv("KITHUB_QUERY"));
+        if (!searchQuery.isEmpty()) {
+            QTimer::singleShot(1200, window, [window, searchQuery]() {
+                window->searchForSelfTest(searchQuery);
+            });
+        }
+    } else if (!releaseSpec.isEmpty()) {
         auto *window = new ReleaseWindow(&client, releaseSpec);
         window->show();
         shotTarget = window;
@@ -320,15 +360,44 @@ int main(int argc, char *argv[])
         window->show();
         shotTarget = window;
     } else {
+        // 默认先显示欢迎页；主窗口在后台创建，欢迎页请求打开仓库时显示对应标签。
         auto *window = new MainWindow(&client);
+        auto *welcome = new WelcomeWindow(&client);
+        QObject::connect(welcome, &WelcomeWindow::requestOpenRepository, window,
+                         [window, welcome](const QString &repo) {
+                             window->show();
+                             window->raise();
+                             window->activateWindow();
+                             if (!repo.isEmpty()) {
+                                 window->showRepository(repo);
+                             }
+                             welcome->close();
+                         });
+        QObject::connect(welcome, &WelcomeWindow::requestSearch, window, &MainWindow::openSearch);
+        QObject::connect(welcome, &WelcomeWindow::requestProfile, window, &MainWindow::openProfile);
 
         const QString initialRepo = parser.value(QStringLiteral("repo")).trimmed();
         if (!initialRepo.isEmpty()) {
+            // 带 --repo 时直接进主窗口（命令行用户明确指定了仓库）
             window->showRepository(initialRepo);
+            window->show();
+            welcome->close();
+            shotTarget = window;
+            const QString secondRepo = QString::fromLocal8Bit(qgetenv("KITHUB_OPEN_SECOND"));
+            if (!secondRepo.isEmpty()) {
+                QTimer::singleShot(2500, window, [window, secondRepo]() {
+                    window->openRepoForSelfTest(secondRepo);
+                });
+                if (qEnvironmentVariableIntValue("KITHUB_SWITCH_BACK") == 1) {
+                    QTimer::singleShot(4200, window, [window]() {
+                        window->selectWorkspaceForSelfTest(0);
+                    });
+                }
+            }
+        } else {
+            welcome->show();
+            shotTarget = welcome;
         }
-
-        window->show();
-        shotTarget = window;
     }
 
     // 开发自检：离屏渲染成 PNG，用来检查布局（QT_QPA_PLATFORM=offscreen 下也能出图）

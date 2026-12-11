@@ -28,6 +28,7 @@
 #include <QStatusBar>
 #include <QTreeWidget>
 #include <QUrl>
+#include <QPointer>
 
 namespace
 {
@@ -151,8 +152,10 @@ void GitHubCommitsWindow::reload()
     m_currentSha.clear();
     m_patch->showMessage(i18n("选中左侧提交即可查看改动。"));
 
+    QPointer<GitHubCommitsWindow> guard(this);
     m_client->getAll(QStringLiteral("/repos/%1/commits").arg(m_repo), 3,
-                     [this](const QJsonArray &commits, const QString &error) {
+                     [this, guard](const QJsonArray &commits, const QString &error) {
+                         if (!guard) return;
                          if (!error.isEmpty()) {
                              m_summary->setText(i18n("加载失败：%1", error));
                              return;
@@ -196,8 +199,10 @@ void GitHubCommitsWindow::onSelectionChanged()
     m_patch->showMessage(i18n("正在加载 %1 的改动…", sha.left(7)));
 
     // 单个 commit 的详情端点才带 files[].patch
+    QPointer<GitHubCommitsWindow> guard(this);
     m_client->get(QStringLiteral("/repos/%1/commits/%2").arg(m_repo, sha),
-                  [this, sha](const QJsonDocument &doc, const QString &error) {
+                  [this, guard, sha](const QJsonDocument &doc, const QString &error) {
+                      if (!guard) return;
                       if (!error.isEmpty() || !doc.isObject()) {
                           m_patch->showMessage(i18n("改动加载失败：%1", error));
                           return;

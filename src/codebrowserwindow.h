@@ -72,4 +72,5 @@ private:
     KTextEditor::View *m_view = nullptr;
     /** 正在加载的目录路径——防止展开和双击各发一次请求 */
     QSet<QString> m_loadingDirs;
+    int m_generation = 0;   // reload 时递增，用作在途回调的失效标记
 };

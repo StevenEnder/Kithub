@@ -23,6 +23,18 @@ set(KITHUB_SOURCES
     codebrowserwindow.h
     releasewindow.cpp
     releasewindow.h
+    welcomewindow.cpp
+    welcomewindow.h
+    profilewindow.cpp
+    profilewindow.h
+    discussionwindow.cpp
+    discussionwindow.h
+    settingswindow.cpp
+    settingswindow.h
+    searchwindow.cpp
+    searchwindow.h
+    repoworkspace.cpp
+    repoworkspace.h
     notificationhelper.cpp
     notificationhelper.h
     oauthflow.cpp
@@ -117,6 +129,21 @@ add_custom_command(TARGET kithub POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         ${CMAKE_CURRENT_SOURCE_DIR}/releaseui.rc
         ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/releaseui.rc
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/welcomeui.rc
+        ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/welcomeui.rc
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/profileui.rc
+        ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/profileui.rc
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/discussionui.rc
+        ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/discussionui.rc
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/settingsui.rc
+        ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/settingsui.rc
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        ${CMAKE_CURRENT_SOURCE_DIR}/searchui.rc
+        ${CMAKE_BINARY_DIR}/share/kxmlgui5/kithub/searchui.rc
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         ${CMAKE_BINARY_DIR}/io.github.kithub.desktop
         ${CMAKE_BINARY_DIR}/share/applications/io.github.kithub.desktop

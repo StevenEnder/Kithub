@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kpartgui>
+<gui name="discussion" version="1" translationDomain="kithub">
+  <MenuBar>
+    <Menu name="file"><text>&amp;文件</text><Action name="file_close"/></Menu>
+    <Menu name="view"><text>&amp;视图</text><MenuActions/></Menu>
+  </MenuBar>
+  <ToolBar name="mainToolBar"><text>主工具栏</text><Action name="reload"/></ToolBar>
+</gui>

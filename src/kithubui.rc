@@ -6,6 +6,12 @@
       <text>&amp;文件</text>
       <Action name="open_repo"/>
       <Action name="open_last"/>
+      <Action name="new_workspace_tab"/>
+      <Action name="close_workspace_tab"/>
+      <Action name="new_workspace_tab"/>
+    <Action name="close_workspace_tab"/>
+    <Action name="welcome"/>
+      <Action name="search_repos"/>
       <Action name="edit_repo"/>
       <Action name="edit_file"/>
       <Action name="local_repo"/>
@@ -18,6 +24,7 @@
       <text>&amp;视图</text>
       <Action name="refresh"/>
       <Separator/>
+      <Action name="profile"/>
       <Action name="goto_overview"/>
       <Action name="goto_issues"/>
       <Action name="goto_pulls"/>
@@ -32,6 +39,8 @@
       <Action name="github_commits"/>
       <Action name="browse_code"/>
       <Action name="releases"/>
+      <Action name="discussions"/>
+      <Action name="settings_window"/>
       <Action name="copy_repo_url"/>
       <Action name="copy_repo_name"/>
     </Menu>
@@ -55,6 +64,9 @@
     <Separator/>
     <Action name="open_repo"/>
     <Action name="open_last"/>
+    <Action name="welcome"/>
+    <Action name="search_repos"/>
+    <Action name="profile"/>
     <Separator/>
     <Action name="edit_repo"/>
     <Action name="edit_file"/>
