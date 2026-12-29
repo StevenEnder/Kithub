@@ -1,0 +1,103 @@
+name: Release AppImage
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - '[0-9]*.[0-9]*.[0-9]*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version string override (e.g. 1.2.0)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-appimage:
+    name: Build AppImage (x86_64, Arch container)
+    runs-on: ubuntu-24.04
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install build & packaging dependencies
+        run: |
+          pacman -Syu --noconfirm --needed \
+            base-devel cmake ninja git curl file patchelf gettext \
+            extra-cmake-modules qt6-base qt6-svg qt6-wayland \
+            kcoreaddons kconfig kconfigwidgets ki18n kxmlgui kwidgetsaddons \
+            knotifications ktexteditor syntax-highlighting kparts \
+            appstream zsync
+          # Remove optional Qt text-to-speech backends whose runtime deps aren't
+          # needed by Kithub (linuxdeploy-plugin-qt otherwise fails on libspeechd/libflite).
+          rm -f /usr/lib/qt6/plugins/texttospeech/libqtexttospeech_speechd.so \
+                /usr/lib/qt6/plugins/texttospeech/libqtexttospeech_flite.so
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine version
+        id: version
+        run: |
+          if [ -n "${{ inputs.version }}" ]; then
+            VER="${{ inputs.version }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            VER="${GITHUB_REF_NAME#v}"
+          else
+            VER="$(grep -oE 'project\(kithub VERSION [0-9.]+' CMakeLists.txt | awk '{print $3}')"
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "Resolved version: $VER"
+
+      - name: Build Kithub AppImage
+        run: |
+          chmod +x packaging/build-appimage.sh
+          ./packaging/build-appimage.sh "${{ steps.version.outputs.version }}"
+
+      - name: Smoke test AppImage (extract, ldd, --version)
+        run: |
+          APPIMAGE="dist/Kithub-${{ steps.version.outputs.version }}-x86_64.AppImage"
+          TEST_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TEST_DIR"' EXIT
+          cp "$APPIMAGE" "$TEST_DIR/kithub.AppImage"
+          cd "$TEST_DIR"
+          ./kithub.AppImage --appimage-extract >/dev/null
+          echo "--- Checking bundled binary shared libraries ---"
+          LD_LIBRARY_PATH="$TEST_DIR/squashfs-root/usr/lib" \
+            ldd "$TEST_DIR/squashfs-root/usr/bin/kithub" | tee ldd.txt
+          if grep -q "not found" ldd.txt; then
+            echo "ERROR: Unresolved shared libraries found in AppImage!" >&2
+            exit 1
+          fi
+          echo "--- Checking katepart.so and Wayland plugins ---"
+          test -f "$TEST_DIR/squashfs-root/usr/plugins/kf6/parts/katepart.so"
+          test -f "$TEST_DIR/squashfs-root/usr/plugins/platforms/libqwayland.so" -o \
+               -f "$TEST_DIR/squashfs-root/usr/plugins/platforms/libqwayland-generic.so"
+          echo "--- Checking kxmlgui5 .rc files and translations ---"
+          test -d "$TEST_DIR/squashfs-root/usr/share/kxmlgui5/kithub"
+          test -f "$TEST_DIR/squashfs-root/usr/share/locale/en_GB/LC_MESSAGES/kithub.mo"
+          echo "--- Running --version (offscreen) ---"
+          QT_QPA_PLATFORM=offscreen ./squashfs-root/AppRun --version
+          echo "--- Running --help (offscreen) ---"
+          QT_QPA_PLATFORM=offscreen ./squashfs-root/AppRun --help >/dev/null
+          echo "Smoke test passed."
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kithub-${{ steps.version.outputs.version }}-x86_64
+          path: dist/*
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Kithub-${{ steps.version.outputs.version }}-x86_64.AppImage
+            dist/SHA256SUMS
+            dist/*.zsync
+          generate_release_notes: true

@@ -1,0 +1,23 @@
+[Desktop Entry]
+Type=Application
+Name=Kithub
+Name[zh_CN]=Kithub
+GenericName=GitHub Client
+GenericName[zh_CN]=GitHub 客户端
+Comment=Browse GitHub repositories, issues and pull requests; manage local Git commits, history and conflicts
+Comment[zh_CN]=浏览 GitHub 仓库、Issues 与拉取请求；管理本地 Git 提交、历史与冲突
+Exec=/usr/bin/kithub %U
+TryExec=/usr/bin/kithub
+Icon=io.github.kithub
+Terminal=false
+Categories=Development;RevisionControl;
+Keywords=github;git;issue;pull request;clone;commit;branch;diff;merge;conflict;
+StartupNotify=true
+StartupWMClass=kithub
+Actions=LastRepo;
+
+[Desktop Action LastRepo]
+Name=Open last local repository
+Name[zh_CN]=打开最近的本地仓库
+Exec=/usr/bin/kithub --last-repo
+Icon=io.github.kithub
